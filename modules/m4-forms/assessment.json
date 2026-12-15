@@ -1,0 +1,41 @@
+{
+  "id": "m4-check",
+  "title": "Forms and user input: checkpoint",
+  "description": "Query strings, POST forms, redirects and checking input.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 30,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m4-greet-args",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m4-fill-form",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-predict-methods",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m4-feedback-form",
+      "points": 20,
+      "required": true
+    },
+    {
+      "activity_id": "m4-order-prg",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-fix-seats",
+      "points": 15,
+      "required": false
+    }
+  ]
+}

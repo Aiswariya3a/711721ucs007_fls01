@@ -1,0 +1,86 @@
+{
+  "id": "m2-routes",
+  "title": "Routes and URLs",
+  "description": "Many pages from one app: routes, values in the URL, JSON answers, url_for and 404s. The project gets an events list and a page for each event.",
+  "order": 2,
+  "estimated_minutes": 60,
+  "xp_reward": 120,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Add as many routes as an app needs",
+    "Read values from the URL with variable rules and converters",
+    "Return text, HTML, JSON and a status code from a view",
+    "Build links with url_for instead of typing paths",
+    "Answer 404 when something doesn't exist"
+  ],
+  "skills": [
+    "routes"
+  ],
+  "prerequisites": [
+    "m1-web"
+  ],
+  "levels": [
+    {
+      "activity": "m2-about-route",
+      "learn": "learn/01-many-routes.md",
+      "story": {
+        "title": "More than one page",
+        "scenario": "Ms. Priya liked the welcome line. Visitors keep asking who runs the events, so she wants an About page too.",
+        "context": "Real sites have dozens of routes. Each one is a few lines.",
+        "task": "Add a route for `/about`."
+      }
+    },
+    {
+      "activity": "m2-fill-variable",
+      "learn": "learn/02-variable-rules.md"
+    },
+    {
+      "activity": "m2-converters",
+      "learn": "learn/03-converters.md"
+    },
+    {
+      "activity": "m2-json-status",
+      "learn": "learn/04-what-a-view-returns.md"
+    },
+    {
+      "activity": "m2-step2-list",
+      "learn": "learn/05-lists-become-pages.md",
+      "story": {
+        "title": "What's on this term",
+        "scenario": "The office has four events planned. Ms. Priya typed them into `data.py`.",
+        "context": "Most pages are a list of things: posts, products, events. A loop builds them.",
+        "task": "Show them all at `/events`."
+      }
+    },
+    {
+      "activity": "m2-fill-url-for",
+      "learn": "learn/06-url-for.md"
+    },
+    {
+      "activity": "m2-step3-detail",
+      "learn": "learn/07-abort-404.md",
+      "story": {
+        "title": "One page per event",
+        "scenario": "Students want to share a link to one event in their WhatsApp group, not the whole list.",
+        "task": "Give every event its own page at `/events/<id>`, and a 404 for ids that don't exist."
+      }
+    },
+    {
+      "activity": "m2-predict-status"
+    },
+    {
+      "activity": "m2-fix-endpoint",
+      "learn": "learn/08-reading-errors.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m2-step2-list",
+      "m2-step3-detail"
+    ]
+  }
+}

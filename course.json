@@ -1,0 +1,149 @@
+{
+  "id": "flask-from-zero",
+  "title": "Flask from Zero",
+  "description": "Build a real web app in Python, step by step: routes, templates, forms, a database, a JSON API and a login. You build Campus Events, a site where students find and register for college events.",
+  "subject": "Computer Science",
+  "language": "en",
+  "version": "1.0.0",
+  "kind": "project",
+  "outcome": "Build, run and explain your own Campus Events web app in Flask: it lists events from a database, lets students search and register through validated forms, serves a JSON API, and has a trainer page behind a login.",
+  "skills": [
+    {
+      "id": "web-basics",
+      "title": "I can explain what happens between a browser and a web server"
+    },
+    {
+      "id": "routes",
+      "title": "I can connect URLs to Python functions with routes"
+    },
+    {
+      "id": "templates",
+      "title": "I can build pages from templates with loops, conditions and inheritance"
+    },
+    {
+      "id": "static",
+      "title": "I can style my pages with a CSS file served by Flask"
+    },
+    {
+      "id": "forms",
+      "title": "I can read query strings and forms, and redirect after a POST"
+    },
+    {
+      "id": "validation",
+      "title": "I can check what users type and show a helpful error"
+    },
+    {
+      "id": "sql",
+      "title": "I can ask a database questions with SELECT, WHERE and JOIN"
+    },
+    {
+      "id": "database",
+      "title": "I can save and load my app's data with SQLite"
+    },
+    {
+      "id": "api",
+      "title": "I can build a JSON API in a blueprint"
+    },
+    {
+      "id": "auth",
+      "title": "I can protect a page with a login and a session"
+    },
+    {
+      "id": "testing",
+      "title": "I can test my app with Flask's test client"
+    }
+  ],
+  "project": {
+    "id": "campus-events",
+    "title": "Campus Events",
+    "summary": "A website where students see the college's buildathons, workshops and FDPs, search them, and register. It grows over 15 steps: from one line of text to a database-backed app with a JSON API, a trainer login and friendly error pages.",
+    "result": "The finished site, as the Preview tab shows it:\n\n| Address | Page |\n|---|---|\n| `/` | Welcome, the numbers (events, registrations, seats) and the next three events |\n| `/events` | Every event as a card, with a search box (`/events?q=python`) |\n| `/events/1` | One event: date, place, seats left and a registration form |\n| `/api/events` | Every event as JSON, for other programs |\n| `/admin` | The trainer's list of registrations, after logging in at `/login` |\n| `/anything-else` | A friendly \"Page not found\" |\n\nThe finished project has `app.py`, `db.py`, `api.py`, `auth.py`, seven templates in\n`templates/` and a stylesheet in `static/`.\n",
+    "language": "python",
+    "entry": "app.py",
+    "web_app": "app"
+  },
+  "placement": {
+    "questions": [
+      {
+        "module": "m1-web",
+        "activity": "m1-status-codes"
+      },
+      {
+        "module": "m1-web",
+        "activity": "m1-predict-decorator"
+      },
+      {
+        "module": "m2-routes",
+        "activity": "m2-converters"
+      },
+      {
+        "module": "m2-routes",
+        "activity": "m2-predict-status"
+      },
+      {
+        "module": "m3-templates",
+        "activity": "m3-predict-loop"
+      },
+      {
+        "module": "m3-templates",
+        "activity": "m3-order-child"
+      },
+      {
+        "module": "m4-forms",
+        "activity": "m4-predict-methods"
+      },
+      {
+        "module": "m4-forms",
+        "activity": "m4-order-prg"
+      },
+      {
+        "module": "m5-database",
+        "activity": "m5-db-words"
+      },
+      {
+        "module": "m5-database",
+        "activity": "m5-predict-commit"
+      },
+      {
+        "module": "m6-real-app",
+        "activity": "m6-blueprint"
+      },
+      {
+        "module": "m6-real-app",
+        "activity": "m6-predict-session"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "id": "m1-web",
+      "path": "modules/m1-web",
+      "order": 1
+    },
+    {
+      "id": "m2-routes",
+      "path": "modules/m2-routes",
+      "order": 2
+    },
+    {
+      "id": "m3-templates",
+      "path": "modules/m3-templates",
+      "order": 3
+    },
+    {
+      "id": "m4-forms",
+      "path": "modules/m4-forms",
+      "order": 4
+    },
+    {
+      "id": "m5-database",
+      "path": "modules/m5-database",
+      "order": 5
+    },
+    {
+      "id": "m6-real-app",
+      "path": "modules/m6-real-app",
+      "order": 6
+    }
+  ]
+}

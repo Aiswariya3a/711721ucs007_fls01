@@ -1,0 +1,407 @@
+[
+  {
+    "id": "m3-why-templates",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why templates?",
+    "prompt": "Which is the **main** reason to keep a page's HTML in a template instead of a Python string?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The view chooses the data and the template chooses the look, so each stays short and readable.",
+        "explanation": "Right: one job per file."
+      },
+      {
+        "id": "b",
+        "text": "Templates make the app run faster on the server.",
+        "explanation": "Not really: the reason is keeping things readable."
+      },
+      {
+        "id": "c",
+        "text": "Browsers can't read HTML that came from Python.",
+        "explanation": "They can: a string of HTML is fine to a browser."
+      },
+      {
+        "id": "d",
+        "text": "Flask refuses to send strings.",
+        "explanation": "In step 2 you sent a string."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-predict-value",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: filling in values",
+    "prompt": "Flask's templates are Jinja. This program uses Jinja on its own. What does it print?",
+    "language": "python",
+    "code": "from jinja2 import Template\n\npage = Template(\"<h1>{{ event.title }}</h1><p>{{ event.seats - 10 }} seats left</p>\")\nevent = {\"title\": \"Python Buildathon\", \"seats\": 40}\nprint(page.render(event=event))\n",
+    "expected_output": "<h1>Python Buildathon</h1><p>30 seats left</p>",
+    "hints": [
+      "`event.title` reads the key `title`.",
+      "`{{ event.seats - 10 }}` does the sum first."
+    ]
+  },
+  {
+    "id": "m3-predict-loop",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a loop in a template",
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "from jinja2 import Template\n\npage = Template(\"{% for e in events %}{{ loop.index }}:{{ e }} {% endfor %}\")\nprint(page.render(events=[\"Buildathon\", \"Workshop\", \"FDP\"]))\n",
+    "expected_output": "1:Buildathon 2:Workshop 3:FDP",
+    "hints": [
+      "`loop.index` starts at 1.",
+      "Everything between `{% for %}` and `{% endfor %}` repeats, the space too."
+    ]
+  },
+  {
+    "id": "m3-fill-if",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: a condition",
+    "prompt": "Complete the template so it shows **Full** when no seats are left, and **Register now** otherwise.",
+    "template": "{% {{kw1}} seats_left == 0 %}\n  <p>Full</p>\n{% {{kw2}} %}\n  <p>Register now</p>\n{% {{kw3}} %}",
+    "blanks": [
+      {
+        "id": "kw1",
+        "accepted": [
+          "if"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "kw2",
+        "accepted": [
+          "else"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "kw3",
+        "accepted": [
+          "endif"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "Jinja uses the same words as Python, plus an end tag."
+    ]
+  },
+  {
+    "id": "m3-filters",
+    "type": "matching",
+    "version": 1,
+    "title": "Filters",
+    "prompt": "Match each template to what it prints. `name` is `\"asha devi\"` and `events` is a list of 4 events.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`{{ name | title }}`"
+      },
+      {
+        "id": "l2",
+        "text": "`{{ name | upper }}`"
+      },
+      {
+        "id": "l3",
+        "text": "`{{ events | length }}`"
+      },
+      {
+        "id": "l4",
+        "text": "`{{ note | default(\"-\") }}`, with no `note`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "`ASHA DEVI`"
+      },
+      {
+        "id": "r4",
+        "text": "`-`"
+      },
+      {
+        "id": "r1",
+        "text": "`Asha Devi`"
+      },
+      {
+        "id": "r3",
+        "text": "`4`"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "hints": [
+      "`title` capitalises each word; `upper` capitalises every letter."
+    ]
+  },
+  {
+    "id": "m3-step4-templates",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 4: Pages from templates",
+    "prompt": "Move the HTML out of `app.py`. `/events` renders `templates/events.html` with the events, and `/events/<id>` renders `templates/event.html`. In `events.html`, write the loop: one `<li>` per event, its title linking to its page.",
+    "learn": "In `app.py`:\n\n```python\nreturn render_template(\"events.html\", events=EVENTS)\n```\n\nIn `events.html`, inside the `<ul>`:\n\n```text\n{% for event in events %}\n  <li><a href=\"{{ url_for('event_detail', event_id=event.id) }}\">{{ event.title }}</a> on {{ event.date }}</li>\n{% endfor %}\n```\n\n`event.html` is ready; pass it one event: `render_template(\"event.html\", event=event)`.\n",
+    "project": "campus-events",
+    "step": 4,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/events uses events.html",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from flask import template_rendered\nused = []\ntemplate_rendered.connect(lambda sender, template, context, **kw: used.append(template.name), app, weak=False)\nr = app.test_client().get(\"/events\")\nassert r.status_code == 200, f\"GET /events gave {r.status_code}\"\nassert \"events.html\" in used, \"Return render_template(\\\"events.html\\\", events=EVENTS)\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Every event is listed with a link to its page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import EVENTS\ntext = app.test_client().get(\"/events\").get_data(as_text=True)\nfor e in EVENTS:\n    assert e[\"title\"] in text, f\"{e['title']} is missing: did you write the for loop?\"\n    assert f'href=\"/events/{e[\"id\"]}\"' in text, f\"Link {e['title']} to /events/{e['id']} with url_for\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "/events/3 uses event.html",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from flask import template_rendered\nused = []\ntemplate_rendered.connect(lambda sender, template, context, **kw: used.append(template.name), app, weak=False)\nr = app.test_client().get(\"/events/3\")\nassert r.status_code == 200, f\"GET /events/3 gave {r.status_code}\"\nassert \"event.html\" in used, \"Return render_template(\\\"event.html\\\", event=event)\"\nassert \"Git and GitHub FDP\" in r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Unknown events still answer 404",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/events/99\").status_code == 404, \"Keep abort(404) for missing events\"\n",
+        "visible": false
+      }
+    ],
+    "files": {
+      "templates/events.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Events</title>\n</head>\n<body>\n  <h1>Upcoming events</h1>\n  <ul class=\"events\">\n    {# Step 4: one <li> per event, with a link to its page #}\n  </ul>\n</body>\n</html>\n",
+      "templates/event.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{{ event.title }}</title>\n</head>\n<body>\n  <h1>{{ event.title }}</h1>\n  <p>{{ event.date }} at {{ event.place }}</p>\n  <p>{{ event.seats }} seats</p>\n  <p><a href=\"{{ url_for('events') }}\">All events</a></p>\n</body>\n</html>\n"
+    },
+    "hints": [
+      "Import `render_template` from `flask`.",
+      "A small helper `find_event(event_id)` that returns the event or `None` keeps the view short.",
+      "In the template, `event.id` and `event.title` read the dictionary's keys."
+    ]
+  },
+  {
+    "id": "m3-order-child",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: a child template",
+    "prompt": "Put the lines in order to make `about.html` extend `base.html` and fill its `content` block.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "  <h1>About us</h1>"
+      },
+      {
+        "id": "i6",
+        "text": "{% endblock %}"
+      },
+      {
+        "id": "i1",
+        "text": "{% extends \"base.html\" %}"
+      },
+      {
+        "id": "i3",
+        "text": "{% block content %}"
+      },
+      {
+        "id": "i5",
+        "text": "  <p>We run events for students.</p>"
+      },
+      {
+        "id": "i2",
+        "text": "{% block title %}About{% endblock %}"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6"
+    ],
+    "hints": [
+      "`{% extends %}` always comes first.",
+      "The page's own HTML sits between `{% block content %}` and its `{% endblock %}`."
+    ]
+  },
+  {
+    "id": "m3-step5-base",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 5: One layout for every page",
+    "prompt": "Finish `templates/base.html`: a link to the events page in the `<nav>`, and a block called `content` in `<main>`. Make `index.html`, `events.html` and `event.html` extend it, and have `/` render `index.html`.",
+    "learn": "In `base.html`:\n\n```text\n<a href=\"{{ url_for('events') }}\">Events</a>\n…\n{% block content %}{% endblock %}\n```\n\nEach page then keeps only its own part:\n\n```text\n{% extends \"base.html\" %}\n{% block title %}Events{% endblock %}\n{% block content %}\n  … the page's own HTML …\n{% endblock %}\n```\n\nRemove the `<html>`, `<head>` and `<body>` tags from the child pages: `base.html` has\nthem now.\n",
+    "project": "campus-events",
+    "step": 5,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Every page has the navigation bar",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor path in (\"/\", \"/events\", \"/events/1\"):\n    text = c.get(path).get_data(as_text=True)\n    assert \"<nav>\" in text, f\"{path} has no <nav>: does its template extend base.html?\"\n    assert 'href=\"/events\"' in text, f\"The nav on {path} should link to /events\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The home page renders index.html",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from flask import template_rendered\nused = []\ntemplate_rendered.connect(lambda sender, template, context, **kw: used.append(template.name), app, weak=False)\ntext = app.test_client().get(\"/\").get_data(as_text=True)\nassert \"index.html\" in used, \"The home view should return render_template(\\\"index.html\\\")\"\nassert \"Welcome to Campus Events\" in text\n"
+      },
+      {
+        "id": "t3",
+        "name": "The pages extend base.html",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "for name in (\"index.html\", \"events.html\", \"event.html\"):\n    with open(\"templates/\" + name, encoding=\"utf-8\") as f:\n        first = f.read().lstrip().splitlines()[0]\n    assert first.replace(\"'\", '\"').startswith('{% extends \"base.html\" %}'), f\"The first line of {name} should be {{% extends \\\"base.html\\\" %}}\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "Each page has only one <html> tag",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor path in (\"/\", \"/events\", \"/events/1\"):\n    text = c.get(path).get_data(as_text=True)\n    assert text.count(\"<html\") == 1, f\"{path} has {text.count('<html')} <html> tags: remove them from the child template\"\n",
+        "visible": false
+      },
+      {
+        "id": "t5",
+        "name": "An event's page has its title in the browser tab",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events/2\").get_data(as_text=True)\nassert \"<title>Web Design Workshop</title>\" in text, \"In event.html: {% block title %}{{ event.title }}{% endblock %}\"\n",
+        "visible": false
+      }
+    ],
+    "files": {
+      "templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Campus Events{% endblock %}</title>\n</head>\n<body>\n  <nav>\n    <a href=\"{{ url_for('home') }}\">Campus Events</a>\n    {# Step 5: add a link to the events page #}\n  </nav>\n  <main>\n    {# Step 5: add a block called content #}\n  </main>\n</body>\n</html>\n",
+      "templates/index.html": "{# Step 5: extend base.html and fill the content block #}\n<h1>Welcome to Campus Events</h1>\n<p>Buildathons, workshops and FDPs at our college.</p>\n"
+    },
+    "hints": [
+      "`{% block content %}{% endblock %}` goes inside `<main>` in base.html.",
+      "In each child, everything you want shown goes between `{% block content %}` and `{% endblock %}`.",
+      "Use `{% block title %}…{% endblock %}` to set the browser tab's text."
+    ]
+  },
+  {
+    "id": "m3-static-path",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Where static files live",
+    "prompt": "`app.py` sits in `campus-events/`. Where should `logo.png` go so the page can show it with `<img src=\"{{ url_for('static', filename='logo.png') }}\">`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`campus-events/static/logo.png`",
+        "explanation": "Right: it is then served at `/static/logo.png`."
+      },
+      {
+        "id": "b",
+        "text": "`campus-events/templates/logo.png`",
+        "explanation": "Templates are for HTML that Jinja fills in, not pictures."
+      },
+      {
+        "id": "c",
+        "text": "`campus-events/logo.png`",
+        "explanation": "Flask doesn't serve files next to `app.py`."
+      },
+      {
+        "id": "d",
+        "text": "Anywhere, as long as there is a route for it",
+        "explanation": "No route is needed for static files."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-step6-style",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 6: Make it look good",
+    "prompt": "Link `static/style.css` in `base.html` with `url_for('static', filename='style.css')`. On the events page, give each `<li>` the class `card`, and put the date and place in a `<div class=\"meta\">`. Open **Preview** at `/events`.",
+    "learn": "In `base.html`, inside `<head>`:\n\n```text\n<link rel=\"stylesheet\" href=\"{{ url_for('static', filename='style.css') }}\">\n```\n\nIn `events.html`:\n\n```text\n<li class=\"card\">\n  <a href=\"…\">{{ event.title }}</a>\n  <div class=\"meta\">{{ event.date }} · {{ event.place }}</div>\n</li>\n```\n",
+    "project": "campus-events",
+    "step": 6,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The stylesheet is served",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/static/style.css\")\nassert r.status_code == 200, \"Keep style.css in the static folder\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Every page links the stylesheet",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor path in (\"/\", \"/events\", \"/events/1\"):\n    text = c.get(path).get_data(as_text=True)\n    assert 'href=\"/static/style.css\"' in text and \"stylesheet\" in text, f\"{path} doesn't link the stylesheet: add the <link> tag to base.html\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Each event is a card with its date and place",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import EVENTS\ntext = app.test_client().get(\"/events\").get_data(as_text=True)\ncards = text.count('class=\"card\"')\nassert cards == len(EVENTS), f'Expected {len(EVENTS)} <li class=\"card\">, found {cards}'\nassert 'class=\"meta\"' in text, 'Put the date and place in <div class=\"meta\">'\nfor e in EVENTS:\n    assert e[\"place\"] in text, f\"Show the place of {e['title']}: {e['place']}\"\n"
+      }
+    ],
+    "files": {
+      "static/style.css": "/* Campus Events: the designer's stylesheet. You only need to link it. */\n:root {\n  --ink: #1f2140;\n  --muted: #5b5f7a;\n  --brand: #2e276c;\n  --accent: #f2a72e;\n  --paper: #ffffff;\n  --wash: #f3f4fa;\n  --line: #dfe1ee;\n  --good: #17a673;\n  --bad: #c8312f;\n}\n* { box-sizing: border-box; }\nbody {\n  margin: 0;\n  font-family: \"Segoe UI\", system-ui, sans-serif;\n  font-size: 17px;\n  line-height: 1.5;\n  color: var(--ink);\n  background: var(--wash);\n}\nnav {\n  display: flex;\n  gap: 24px;\n  align-items: center;\n  padding: 14px 32px;\n  background: var(--brand);\n}\nnav a { color: #fff; text-decoration: none; font-weight: 600; }\nnav a:first-child { margin-right: auto; font-size: 20px; }\nmain { max-width: 860px; margin: 0 auto; padding: 28px 32px 48px; }\nh1 { font-size: 32px; margin: 0 0 16px; }\na { color: var(--brand); }\n.events { list-style: none; padding: 0; display: grid; gap: 14px; }\n.card {\n  background: var(--paper);\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  padding: 16px 20px;\n}\n.card a { font-size: 20px; font-weight: 600; text-decoration: none; }\n.meta { color: var(--muted); }\n.seats { font-weight: 600; color: var(--good); }\n.full { color: var(--bad); }\nform { display: grid; gap: 10px; max-width: 420px; }\nform.search { display: flex; max-width: none; margin-bottom: 18px; }\ninput {\n  font: inherit;\n  padding: 9px 12px;\n  border: 1px solid var(--line);\n  border-radius: 8px;\n  background: #fff;\n}\nform.search input { flex: 1; }\nbutton {\n  font: inherit;\n  font-weight: 600;\n  padding: 9px 18px;\n  border: 0;\n  border-radius: 8px;\n  background: var(--accent);\n  color: var(--ink);\n  cursor: pointer;\n}\n.error {\n  background: #fdecec;\n  color: var(--bad);\n  border-radius: 8px;\n  padding: 10px 14px;\n}\n.stats { display: flex; gap: 14px; margin: 18px 0 26px; }\n.stat {\n  flex: 1;\n  background: var(--paper);\n  border: 1px solid var(--line);\n  border-radius: 12px;\n  padding: 14px 18px;\n}\n.stat b { display: block; font-size: 34px; color: var(--brand); }\ntable { width: 100%; border-collapse: collapse; background: var(--paper); }\nth, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }\nth { background: var(--brand); color: #fff; }\n"
+    },
+    "hints": [
+      "`url_for('static', filename='style.css')` gives `/static/style.css`.",
+      "The `<link>` tag goes in `<head>` of base.html, so every page gets it."
+    ]
+  },
+  {
+    "id": "m3-predict-escape",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: escaping",
+    "prompt": "Flask turns on escaping for every `.html` template. This program turns it on by hand. What does it print?",
+    "language": "python",
+    "code": "from jinja2 import Environment\n\nenv = Environment(autoescape=True)\npage = env.from_string(\"<p>Hello, {{ name }}</p>\")\nprint(page.render(name=\"<b>Ravi</b>\"))\n",
+    "expected_output": "<p>Hello, &lt;b&gt;Ravi&lt;/b&gt;</p>",
+    "hints": [
+      "The `<p>` is part of the template, so it stays. Only the value is escaped.",
+      "`<` becomes `&lt;` and `>` becomes `&gt;`."
+    ]
+  }
+]

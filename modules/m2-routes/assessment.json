@@ -1,0 +1,41 @@
+{
+  "id": "m2-check",
+  "title": "Routes and URLs: checkpoint",
+  "description": "Routes, values in URLs, return types and url_for.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 25,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m2-fill-variable",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-converters",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-json-status",
+      "points": 20,
+      "required": true
+    },
+    {
+      "activity_id": "m2-fill-url-for",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-predict-status",
+      "points": 20,
+      "required": true
+    },
+    {
+      "activity_id": "m2-fix-endpoint",
+      "points": 10,
+      "required": false
+    }
+  ]
+}

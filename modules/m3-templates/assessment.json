@@ -1,0 +1,51 @@
+{
+  "id": "m3-check",
+  "title": "Templates and style: checkpoint",
+  "description": "Jinja values, loops, conditions, filters, inheritance and static files.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 25,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m3-why-templates",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m3-predict-value",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-predict-loop",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-fill-if",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-filters",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-order-child",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m3-static-path",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m3-predict-escape",
+      "points": 10,
+      "required": true
+    }
+  ]
+}

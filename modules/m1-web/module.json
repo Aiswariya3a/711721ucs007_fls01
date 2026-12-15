@@ -1,0 +1,80 @@
+{
+  "id": "m1-web",
+  "title": "How the web works, and your first Flask app",
+  "description": "What happens between a browser and a server, what a URL is made of, and a first Flask app that answers one address.",
+  "order": 1,
+  "estimated_minutes": 50,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Describe a request and a response between a browser and a server",
+    "Name the parts of a URL",
+    "Read the common status codes: 200, 302, 404 and 500",
+    "Tell when a browser sends GET and when it sends POST",
+    "Explain what @app.route does, and write a first Flask app"
+  ],
+  "skills": [
+    "web-basics",
+    "routes"
+  ],
+  "prerequisites": [],
+  "levels": [
+    {
+      "activity": "m1-who-asks",
+      "learn": "learn/01-browser-and-server.md",
+      "story": {
+        "title": "A website for our events",
+        "scenario": "The department runs buildathons, workshops and FDPs every term. Right now sign-ups happen on paper at the office door, and people miss them.\n\nYou'll build **Campus Events**, a small website where anyone can see what's on and register.",
+        "context": "Every web app, from Instagram to your college portal, is a server answering requests.",
+        "task": "Before writing code, learn how a browser and a server talk."
+      }
+    },
+    {
+      "activity": "m1-url-parts",
+      "learn": "learn/02-url-parts.md"
+    },
+    {
+      "activity": "m1-status-codes",
+      "learn": "learn/03-status-codes.md"
+    },
+    {
+      "activity": "m1-get-or-post",
+      "learn": "learn/04-get-and-post.md"
+    },
+    {
+      "activity": "m1-html-order",
+      "learn": "learn/05-html-page.md"
+    },
+    {
+      "activity": "m1-predict-dict-call",
+      "learn": "learn/06-functions-are-values.md"
+    },
+    {
+      "activity": "m1-predict-decorator",
+      "learn": "learn/07-decorators.md"
+    },
+    {
+      "activity": "m1-step1-hello",
+      "learn": "learn/08-first-flask-app.md",
+      "story": {
+        "title": "Your app's front door",
+        "scenario": "Ms. Priya, the events coordinator, wants the site's address to say hello before anything else.",
+        "context": "Every Flask app starts with one route.",
+        "task": "Make `/` answer with a welcome line."
+      }
+    },
+    {
+      "activity": "m1-app-run",
+      "learn": "learn/09-running-your-app.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m1-step1-hello"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "description": "A dictionary called routes fills up as each @route line runs, then a request looks one path up.",
+  "structures": [
+    {
+      "id": "routes",
+      "kind": "hash-map",
+      "label": "routes (the URL map)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "routes starts empty.",
+      "state": {
+        "routes": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    },
+    {
+      "caption": "@route(\"/\") runs: the path \"/\" now points to home.",
+      "state": {
+        "routes": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "/",
+              "value": "home"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "routes/0"
+      ]
+    },
+    {
+      "caption": "@route(\"/about\") runs: \"/about\" now points to about.",
+      "state": {
+        "routes": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "/",
+              "value": "home"
+            },
+            {
+              "key": "/about",
+              "value": "about"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "routes/1"
+      ]
+    },
+    {
+      "caption": "A request for /about arrives: look up \"/about\", find about, call it.",
+      "state": {
+        "routes": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "/",
+              "value": "home"
+            },
+            {
+              "key": "/about",
+              "value": "about"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "routes/1"
+      ]
+    }
+  ]
+}

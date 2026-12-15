@@ -1,0 +1,64 @@
+{
+  "description": "Flask's session for one browser: empty at first, then holding admin after logging in, then empty again after logging out.",
+  "structures": [
+    {
+      "id": "session",
+      "kind": "hash-map",
+      "label": "session (stored in the signed cookie)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A new visitor: the session is empty, so session.get(\"admin\") is None.",
+      "state": {
+        "session": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    },
+    {
+      "caption": "POST /login with the right password: the view sets session[\"admin\"] = True.",
+      "state": {
+        "session": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "admin",
+              "value": true
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "session/0"
+      ]
+    },
+    {
+      "caption": "Every later request brings the cookie back, so /admin sees admin is True.",
+      "state": {
+        "session": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "admin",
+              "value": true
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "session/0"
+      ]
+    },
+    {
+      "caption": "GET /logout: session.clear() empties it. /admin redirects to /login again.",
+      "state": {
+        "session": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    }
+  ]
+}

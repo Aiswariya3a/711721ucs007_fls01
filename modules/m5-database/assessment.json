@@ -1,0 +1,46 @@
+{
+  "id": "m5-check",
+  "title": "Saving data with SQLite: checkpoint",
+  "description": "Tables and keys, SQL queries, sqlite3 and placeholders.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 30,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m5-why-db",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m5-db-words",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-sql-where",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m5-sql-like-order",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m5-sql-join",
+      "points": 20,
+      "required": true
+    },
+    {
+      "activity_id": "m5-fix-injection",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m5-predict-commit",
+      "points": 10,
+      "required": false
+    }
+  ]
+}

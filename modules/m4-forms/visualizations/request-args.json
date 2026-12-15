@@ -1,0 +1,80 @@
+{
+  "description": "The address /events?q=python&day=fri is split at the ? and each name=value pair becomes one entry of request.args.",
+  "structures": [
+    {
+      "id": "args",
+      "kind": "hash-map",
+      "label": "request.args"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The browser asks for /events?q=python&day=fri. Everything after ? is the query string.",
+      "state": {
+        "args": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    },
+    {
+      "caption": "q=python becomes the entry q: \"python\".",
+      "state": {
+        "args": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "q",
+              "value": "python"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "args/0"
+      ]
+    },
+    {
+      "caption": "& separates pairs: day=fri becomes day: \"fri\".",
+      "state": {
+        "args": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "q",
+              "value": "python"
+            },
+            {
+              "key": "day",
+              "value": "fri"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "args/1"
+      ]
+    },
+    {
+      "caption": "request.args.get(\"q\", \"\") gives \"python\". request.args.get(\"page\", \"1\") gives the default \"1\".",
+      "state": {
+        "args": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "q",
+              "value": "python"
+            },
+            {
+              "key": "day",
+              "value": "fri"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "args/0"
+      ]
+    }
+  ]
+}

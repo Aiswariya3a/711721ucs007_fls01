@@ -1,0 +1,41 @@
+{
+  "id": "m1-check",
+  "title": "How the web works: checkpoint",
+  "description": "Requests, URLs, status codes, methods and your first route.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 20,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m1-who-asks",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-url-parts",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-status-codes",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m1-get-or-post",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m1-predict-decorator",
+      "points": 20,
+      "required": true
+    },
+    {
+      "activity_id": "m1-app-run",
+      "points": 10,
+      "required": false
+    }
+  ]
+}

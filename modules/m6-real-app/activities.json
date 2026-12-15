@@ -1,0 +1,437 @@
+[
+  {
+    "id": "m6-blueprint",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What a blueprint is for",
+    "prompt": "A blueprint `api` is created with `url_prefix=\"/api\"` and has `@api.route(\"/events\")`. After `app.register_blueprint(api)`, which address does that route answer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`/api/events`",
+        "explanation": "Right: the prefix goes in front of every route in the blueprint."
+      },
+      {
+        "id": "b",
+        "text": "`/events`",
+        "explanation": "That would be without the prefix."
+      },
+      {
+        "id": "c",
+        "text": "`/api`"
+      },
+      {
+        "id": "d",
+        "text": "None, until you also add `@app.route`",
+        "explanation": "Registering the blueprint is enough."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m6-step12-api",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 12: A JSON API",
+    "prompt": "In `api.py`, add two routes to the `api` blueprint: `/api/events` returns every event as a JSON list (use `as_dict`), and `/api/events/<id>` returns one event, or `{\"error\": \"Event not found\"}` with status 404. Register the blueprint in `app.py`. Open **Preview** at `/api/events`.",
+    "learn": "```python\n@api.route(\"/events\")\ndef events():\n    return jsonify([as_dict(e) for e in all_events()])\n\n@api.route(\"/events/<int:event_id>\")\ndef event(event_id):\n    found = get_event(event_id)\n    if found is None:\n        return jsonify(error=\"Event not found\"), 404\n    return jsonify(as_dict(found))\n```\n\nIn `app.py`: `from api import api`, then `app.register_blueprint(api)` after creating\n`app`.\n",
+    "project": "campus-events",
+    "step": 12,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/api/events lists every event as JSON",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/api/events\")\nassert r.status_code == 200, f\"GET /api/events gave {r.status_code}: did you register the blueprint?\"\ndata = r.get_json()\nassert isinstance(data, list) and len(data) == 4, f\"Expected a JSON list of 4 events, got {data!r}\"\nassert set(data[0]) == {\"id\", \"title\", \"date\", \"place\", \"seats\", \"registered\"}, f\"Use as_dict: keys were {sorted(data[0])}\"\nassert data[0][\"title\"] == \"Python Buildathon\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Registrations show in the API",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/events/2/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\ndata = c.get(\"/api/events/2\").get_json()\nassert data[\"title\"] == \"Web Design Workshop\" and data[\"registered\"] == 1, f\"/api/events/2 gave {data!r}\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "An unknown event is a JSON 404",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/api/events/99\")\nassert r.status_code == 404, f\"Answer 404, not {r.status_code}\"\nassert r.get_json() == {\"error\": \"Event not found\"}, f\"Answer JSON: {{\\\"error\\\": \\\"Event not found\\\"}}\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "The routes are in the api blueprint",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert \"api\" in app.blueprints, \"Register the blueprint: app.register_blueprint(api)\"\nassert \"api.events\" in app.view_functions, \"Add the routes with @api.route, not @app.route\"\n",
+        "visible": false
+      }
+    ],
+    "files": {
+      "api.py": "from flask import Blueprint, jsonify\n\nfrom db import all_events, count_registrations, get_event\n\napi = Blueprint(\"api\", __name__, url_prefix=\"/api\")\n\n\ndef as_dict(event):\n    \"\"\"An event row as a plain dictionary, with how many people registered.\"\"\"\n    return {\n        \"id\": event[\"id\"],\n        \"title\": event[\"title\"],\n        \"date\": event[\"date\"],\n        \"place\": event[\"place\"],\n        \"seats\": event[\"seats\"],\n        \"registered\": count_registrations(event[\"id\"]),\n    }\n\n\n# Step 12: GET /api/events      -> a JSON list of every event\n# Step 12: GET /api/events/<id> -> one event, or {\"error\": \"Event not found\"} with 404\n"
+    },
+    "hints": [
+      "`@api.route(\"/events\")` is served at `/api/events` because of the prefix.",
+      "`jsonify(error=\"Event not found\"), 404` sends JSON with status 404."
+    ]
+  },
+  {
+    "id": "m6-predict-session",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: the session remembers",
+    "prompt": "The test client keeps cookies between requests, like a browser. What does this program print?",
+    "language": "python",
+    "code": "from flask import Flask, session\n\napp = Flask(__name__)\napp.config[\"SECRET_KEY\"] = \"dev\"\n\n@app.route(\"/login/<name>\")\ndef login(name):\n    session[\"user\"] = name\n    return \"ok\"\n\n@app.route(\"/me\")\ndef me():\n    return session.get(\"user\", \"nobody\")\n\nbrowser = app.test_client()\nother = app.test_client()\nprint(browser.get(\"/me\").get_data(as_text=True))\nbrowser.get(\"/login/Asha\")\nprint(browser.get(\"/me\").get_data(as_text=True))\nprint(other.get(\"/me\").get_data(as_text=True))\n",
+    "expected_output": "nobody\nAsha\nnobody",
+    "hints": [
+      "Each test client is a separate browser with its own cookies."
+    ]
+  },
+  {
+    "id": "m6-order-decorator",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: a login_required decorator",
+    "prompt": "Put the lines in order to make the decorator.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "    def wrapped(*args, **kwargs):"
+      },
+      {
+        "id": "i7",
+        "text": "    return wrapped"
+      },
+      {
+        "id": "i1",
+        "text": "def login_required(view):"
+      },
+      {
+        "id": "i5",
+        "text": "            return redirect(url_for(\"login\"))"
+      },
+      {
+        "id": "i2",
+        "text": "    @wraps(view)"
+      },
+      {
+        "id": "i6",
+        "text": "        return view(*args, **kwargs)"
+      },
+      {
+        "id": "i4",
+        "text": "        if not session.get(\"admin\"):"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7"
+    ],
+    "language": "python",
+    "hints": [
+      "`@wraps(view)` sits right above the inner function.",
+      "The decorator returns the inner function, not its result."
+    ]
+  },
+  {
+    "id": "m6-step13-admin",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 13: A trainer page behind a login",
+    "prompt": "Add a trainer page. Set `app.config[\"SECRET_KEY\"]` and `app.config[\"ADMIN_PASSWORD\"] = \"kite-trainer\"`. `/login` shows the form; a POST with the right password sets `session[\"admin\"] = True` and redirects to `/admin`, a wrong one shows `Wrong password.` with status 401. `/admin` lists every registration and is protected by `login_required` from `auth.py`, which you finish. `/logout` clears the session.",
+    "learn": "In `auth.py`, inside `wrapped`:\n\n```python\nif not session.get(\"admin\"):\n    return redirect(url_for(\"login\"))\n```\n\nIn `db.py`, add `all_registrations()`: a SELECT that JOINs `registrations` with `events`\nto get `events.title`, `name` and `email`. Then in `app.py`:\n\n```python\n@app.route(\"/admin\")\n@login_required\ndef admin():\n    return render_template(\"admin.html\", registrations=all_registrations())\n```\n\n`/login` needs `methods=[\"GET\", \"POST\"]`. Finish the loop in `admin.html`.\n",
+    "project": "campus-events",
+    "step": 13,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/admin sends visitors to the login page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/admin\")\nassert r.status_code == 302, f\"/admin without logging in gave {r.status_code}: use @login_required\"\nassert r.headers[\"Location\"].endswith(\"/login\"), \"Redirect to /login\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A wrong password is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nassert c.get(\"/login\").status_code == 200, \"GET /login should show the form\"\nr = c.post(\"/login\", data={\"password\": \"guess\"})\nassert r.status_code == 401, f\"A wrong password should answer 401, not {r.status_code}\"\nassert \"Wrong password.\" in r.get_data(as_text=True)\nassert c.get(\"/admin\").status_code == 302, \"A wrong password must not log you in\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The right password opens the trainer page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/events/1/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\nr = c.post(\"/login\", data={\"password\": app.config[\"ADMIN_PASSWORD\"]})\nassert r.status_code == 302 and r.headers[\"Location\"].endswith(\"/admin\"), \"After logging in, redirect to /admin\"\ntext = c.get(\"/admin\").get_data(as_text=True)\nfor part in (\"Python Buildathon\", \"Asha\", \"asha@college.edu\"):\n    assert part in text, f\"/admin should list {part}\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "Logging out closes the trainer page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/login\", data={\"password\": app.config[\"ADMIN_PASSWORD\"]})\nc.get(\"/logout\")\nassert c.get(\"/admin\").status_code == 302, \"/logout should clear the session\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "The settings are in app.config",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.config.get(\"SECRET_KEY\"), \"Set app.config[\\\"SECRET_KEY\\\"]: sessions need it\"\nassert app.config.get(\"ADMIN_PASSWORD\") == \"kite-trainer\", \"Set app.config[\\\"ADMIN_PASSWORD\\\"] = \\\"kite-trainer\\\"\"\n",
+        "visible": false
+      }
+    ],
+    "files": {
+      "auth.py": "from functools import wraps\n\nfrom flask import redirect, session, url_for\n\n\ndef login_required(view):\n    \"\"\"Send visitors who are not logged in to the login page.\"\"\"\n\n    @wraps(view)\n    def wrapped(*args, **kwargs):\n        # Step 13: if \"admin\" is not in the session, redirect to the login page.\n        return view(*args, **kwargs)\n\n    return wrapped\n",
+      "templates/login.html": "{% extends \"base.html\" %}\n{% block title %}Trainer login{% endblock %}\n{% block content %}\n  <h1>Trainer login</h1>\n  {% if error %}<p class=\"error\">{{ error }}</p>{% endif %}\n  <form method=\"post\" action=\"{{ url_for('login') }}\">\n    <label for=\"password\">Password</label>\n    <input id=\"password\" name=\"password\" type=\"password\">\n    <button type=\"submit\">Log in</button>\n  </form>\n{% endblock %}\n",
+      "templates/admin.html": "{% extends \"base.html\" %}\n{% block title %}Registrations{% endblock %}\n{% block content %}\n  <h1>Registrations</h1>\n  <table>\n    <tr><th>Event</th><th>Name</th><th>Email</th></tr>\n    {# Step 13: one row per registration #}\n  </table>\n  <p><a href=\"{{ url_for('logout') }}\">Log out</a></p>\n{% endblock %}\n"
+    },
+    "hints": [
+      "Import `session` from `flask` in `app.py`, and `login_required` from `auth`.",
+      "`return render_template(\"login.html\", error=error), 401` for a wrong password.",
+      "`@login_required` goes on the line below `@app.route(\"/admin\")`."
+    ]
+  },
+  {
+    "id": "m6-error-handler",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Your own 404 answer",
+    "prompt": "Add a 404 handler that answers `Sorry, there is nothing at <path>` with status 404, where `<path>` is the address asked for (`request.path`).",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef home():\n    return \"Welcome to Campus Events\"\n\n\n# Add an error handler for 404 here.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/nope answers the message",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/nope\")\nassert r.status_code == 404, f\"Keep the status 404; got {r.status_code}\"\nassert r.get_data(as_text=True) == \"Sorry, there is nothing at /nope\", f\"Got {r.get_data(as_text=True)!r}\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The home page still works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/\").status_code == 200\n"
+      }
+    ],
+    "hints": [
+      "`@app.errorhandler(404)` above a function that takes `error`.",
+      "`return f\"Sorry, there is nothing at {request.path}\", 404`"
+    ]
+  },
+  {
+    "id": "m6-step14-errors",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 14: A friendly 404 page",
+    "prompt": "Show `templates/404.html` for every page that isn't found, with status 404. The API keeps answering JSON. Try `/nope` and `/events/99` in **Preview**.",
+    "learn": "```python\n@app.errorhandler(404)\ndef page_not_found(error):\n    return render_template(\"404.html\"), 404\n```\n\n`404.html` is ready: it extends `base.html`, so the navigation bar is there. Your API\nreturns its own JSON for missing events, so it isn't affected.\n",
+    "project": "campus-events",
+    "step": 14,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "An unknown address shows the site's 404 page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/nope\")\nassert r.status_code == 404, f\"Keep the status 404; got {r.status_code}\"\ntext = r.get_data(as_text=True)\nassert \"Page not found\" in text and \"<nav>\" in text, \"Return render_template(\\\"404.html\\\"), 404 from an errorhandler\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "A missing event shows it too",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/events/99\")\nassert r.status_code == 404 and \"Page not found\" in r.get_data(as_text=True), \"abort(404) should reach your handler\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The API still answers JSON",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/api/events/99\")\nassert r.status_code == 404 and r.get_json() == {\"error\": \"Event not found\"}\n"
+      }
+    ],
+    "files": {
+      "templates/404.html": "{% extends \"base.html\" %}\n{% block title %}Page not found{% endblock %}\n{% block content %}\n  <h1>Page not found</h1>\n  <p>We couldn't find that page. It may have moved, or the address has a typo.</p>\n  <p><a href=\"{{ url_for('events') }}\">See all events</a></p>\n{% endblock %}\n"
+    },
+    "hints": [
+      "`@app.errorhandler(404)` goes above the function, like a route.",
+      "Return a pair: the page and `404`."
+    ]
+  },
+  {
+    "id": "m6-tdd-seats",
+    "type": "tdd",
+    "version": 1,
+    "title": "Write tests that catch bugs",
+    "prompt": "Write `unittest` tests for the seats API in the specification. First your tests must pass on a correct app and catch three buggy versions (**Red**). Then write the app yourself so your tests and the hidden ones pass (**Green**).",
+    "language": "python",
+    "specification": "`GET /api/seats/<event_id>` answers how many seats are left for an event. The app knows\nthree events:\n\n| Event | Seats | Taken |\n|---|---|---|\n| 1 | 40 | 3 |\n| 2 | 25 | 25 |\n| 4 | 2 | 0 |\n\n- `/api/seats/1` → `{\"seats_left\": 37, \"full\": false}`, status 200\n- `/api/seats/2` → `{\"seats_left\": 0, \"full\": true}`, status 200\n- `/api/seats/9` → `{\"error\": \"Event not found\"}`, status 404\n",
+    "starter_tests": "import unittest\n\nfrom solution import app\n\n\nclass SeatsTest(unittest.TestCase):\n    def setUp(self):\n        self.client = app.test_client()\n\n    def test_seats_left(self):\n        data = self.client.get(\"/api/seats/1\").get_json()\n        self.assertEqual(data[\"seats_left\"], 37)\n\n    # Add tests for a full event and for an event that doesn't exist.\n",
+    "starter_code": "from flask import Flask, jsonify\n\napp = Flask(__name__)\n\nSEATS = {1: 40, 2: 25, 4: 2}\nTAKEN = {1: 3, 2: 25, 4: 0}\n\n\n# Write the /api/seats/<int:event_id> route.\n",
+    "reference_solution": "from flask import Flask, jsonify\n\napp = Flask(__name__)\n\nSEATS = {1: 40, 2: 25, 4: 2}\nTAKEN = {1: 3, 2: 25, 4: 0}\n\n\n@app.route(\"/api/seats/<int:event_id>\")\ndef seats(event_id):\n    if event_id not in SEATS:\n        return jsonify(error=\"Event not found\"), 404\n    left = SEATS[event_id] - TAKEN[event_id]\n    return jsonify(seats_left=left, full=left == 0)\n",
+    "mutants": [
+      {
+        "id": "no-subtract",
+        "description": "Forgets the seats already taken.",
+        "code": "from flask import Flask, jsonify\n\napp = Flask(__name__)\n\nSEATS = {1: 40, 2: 25, 4: 2}\nTAKEN = {1: 3, 2: 25, 4: 0}\n\n\n@app.route(\"/api/seats/<int:event_id>\")\ndef seats(event_id):\n    if event_id not in SEATS:\n        return jsonify(error=\"Event not found\"), 404\n    left = SEATS[event_id]\n    return jsonify(seats_left=left, full=left == 0)\n"
+      },
+      {
+        "id": "never-full",
+        "description": "Always says the event isn't full.",
+        "code": "from flask import Flask, jsonify\n\napp = Flask(__name__)\n\nSEATS = {1: 40, 2: 25, 4: 2}\nTAKEN = {1: 3, 2: 25, 4: 0}\n\n\n@app.route(\"/api/seats/<int:event_id>\")\ndef seats(event_id):\n    if event_id not in SEATS:\n        return jsonify(error=\"Event not found\"), 404\n    left = SEATS[event_id] - TAKEN[event_id]\n    return jsonify(seats_left=left, full=False)\n"
+      },
+      {
+        "id": "missing-200",
+        "description": "Answers a missing event with status 200.",
+        "code": "from flask import Flask, jsonify\n\napp = Flask(__name__)\n\nSEATS = {1: 40, 2: 25, 4: 2}\nTAKEN = {1: 3, 2: 25, 4: 0}\n\n\n@app.route(\"/api/seats/<int:event_id>\")\ndef seats(event_id):\n    if event_id not in SEATS:\n        return jsonify(error=\"Event not found\")\n    left = SEATS[event_id] - TAKEN[event_id]\n    return jsonify(seats_left=left, full=left == 0)\n"
+      }
+    ],
+    "hidden_tests": "import unittest\n\nfrom solution import app\n\n\nclass HiddenSeatsTest(unittest.TestCase):\n    def setUp(self):\n        self.client = app.test_client()\n\n    def test_each_event(self):\n        for event_id, left, full in [(1, 37, False), (2, 0, True), (4, 2, False)]:\n            r = self.client.get(f\"/api/seats/{event_id}\")\n            self.assertEqual(r.status_code, 200)\n            self.assertEqual(r.get_json(), {\"seats_left\": left, \"full\": full})\n\n    def test_missing(self):\n        r = self.client.get(\"/api/seats/3\")\n        self.assertEqual(r.status_code, 404)\n        self.assertEqual(r.get_json(), {\"error\": \"Event not found\"})\n",
+    "hints": [
+      "One test per rule in the specification: seats left, full, not found.",
+      "`self.assertEqual(r.status_code, 404)` checks the status.",
+      "`self.assertTrue(data[\"full\"])` checks a true value."
+    ]
+  },
+  {
+    "id": "m6-app-factory",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why an app factory",
+    "prompt": "Why do larger Flask apps build `app` inside a `create_app(config)` function?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So tests can build a fresh app with their own settings, such as a separate database.",
+        "explanation": "Right: tests never touch real data."
+      },
+      {
+        "id": "b",
+        "text": "Because Flask doesn't allow `app = Flask(__name__)` at the top of a file.",
+        "explanation": "It does: you've done it all course."
+      },
+      {
+        "id": "c",
+        "text": "To make the app run faster."
+      },
+      {
+        "id": "d",
+        "text": "So the app can run without Python."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m6-step15-dashboard",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 15: The home-page dashboard",
+    "prompt": "Finish Campus Events. In `db.py`, add `stats()`, returning a dictionary with the number of events, the number of registrations and the total seats. The home page shows them as `N events`, `N registrations` and `N seats in all`, and lists the next three events under **Coming up**. Add a **Trainer** link to `/admin` in the navigation bar.",
+    "learn": "```python\ndef stats():\n    db = get_db()\n    return {\n        \"events\": db.execute(\"SELECT COUNT(*) FROM events\").fetchone()[0],\n        \"registrations\": db.execute(\"SELECT COUNT(*) FROM registrations\").fetchone()[0],\n        \"seats\": db.execute(\"SELECT SUM(seats) FROM events\").fetchone()[0],\n    }\n```\n\nThe view passes `stats=stats()` and `upcoming=all_events()[:3]`. The stylesheet\nalready has classes for the numbers: `<div class=\"stats\">`, with a\n`<div class=\"stat\"><b>{{ stats.events }}</b> events</div>` for each.\n",
+    "project": "campus-events",
+    "step": 15,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The home page shows the numbers",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import re\nc = app.test_client()\nc.post(\"/events/1/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\nc.post(\"/events/3/register\", data={\"name\": \"Ravi\", \"email\": \"ravi@college.edu\"})\ntext = re.sub(r\"\\s+\", \" \", re.sub(r\"<[^>]+>\", \" \", c.get(\"/\").get_data(as_text=True)))\nfor part in (\"4 events\", \"2 registrations\", \"97 seats in all\"):\n    assert part in text, f\"The home page should say '{part}'\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Coming up lists the next three events",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/\").get_data(as_text=True)\nassert \"Coming up\" in text, \"Add a 'Coming up' heading\"\nfor title in (\"Python Buildathon\", \"Web Design Workshop\", \"Git and GitHub FDP\"):\n    assert title in text, f\"{title} should be under Coming up\"\nassert \"Robotics Club Demo\" not in text, \"Show only the next three: all_events()[:3]\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The nav links to the trainer page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events\").get_data(as_text=True)\nassert 'href=\"/admin\"' in text, \"Add a Trainer link to url_for('admin') in base.html\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "Every page of the finished app works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor path, code in [(\"/\", 200), (\"/events\", 200), (\"/events?q=fdp\", 200), (\"/events/1\", 200),\n                   (\"/api/events\", 200), (\"/login\", 200), (\"/static/style.css\", 200),\n                   (\"/admin\", 302), (\"/events/99\", 404), (\"/api/events/99\", 404)]:\n    got = c.get(path).status_code\n    assert got == code, f\"{path} gave {got}, expected {code}\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "`SUM(seats)` adds up a column, like `COUNT(*)` counts rows.",
+      "Import `stats` from `db` in `app.py`.",
+      "`all_events()` is already ordered by date, so the first three are the next three."
+    ]
+  },
+  {
+    "id": "m6-going-live",
+    "type": "multi-select",
+    "version": 1,
+    "title": "Before going live",
+    "prompt": "Campus Events is moving to the college's server. Which changes are needed? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Turn off debug mode",
+        "explanation": "The debugger lets visitors run code on the server."
+      },
+      {
+        "id": "b",
+        "text": "Read `SECRET_KEY` from an environment variable, and make it long and random"
+      },
+      {
+        "id": "c",
+        "text": "Run it with gunicorn or waitress instead of `app.run()`"
+      },
+      {
+        "id": "d",
+        "text": "Rename `app.py` to `server.py`",
+        "explanation": "The file name doesn't matter."
+      },
+      {
+        "id": "e",
+        "text": "Move every route into a single function",
+        "explanation": "That would make it harder to maintain, not safer."
+      }
+    ],
+    "correct_options": [
+      "a",
+      "b",
+      "c"
+    ],
+    "hints": [
+      "Think about what a stranger could do, and what the development server isn't built for."
+    ]
+  }
+]

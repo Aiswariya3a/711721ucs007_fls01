@@ -1,0 +1,90 @@
+{
+  "id": "m5-database",
+  "title": "Saving data with SQLite",
+  "description": "Lists in Python forget everything when the app restarts. Learn SQL (SELECT, WHERE, ORDER BY, JOIN, GROUP BY), use it from Python safely, and move Campus Events onto a real database.",
+  "order": 5,
+  "estimated_minutes": 80,
+  "xp_reward": 160,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Explain why an app needs a database",
+    "Describe tables, rows, columns and keys",
+    "Query with SELECT, WHERE, LIKE, ORDER BY, JOIN and GROUP BY",
+    "Use sqlite3 from Python, with ? placeholders",
+    "Open one connection per request with g, and commit changes"
+  ],
+  "skills": [
+    "sql",
+    "database"
+  ],
+  "prerequisites": [
+    "m4-forms"
+  ],
+  "levels": [
+    {
+      "activity": "m5-why-db",
+      "learn": "learn/01-why-a-database.md",
+      "story": {
+        "title": "Monday morning",
+        "scenario": "The server restarted over the weekend. Ms. Priya opens the buildathon page: 0 registered. Forty students had signed up.",
+        "context": "Every real app keeps its data in a database.",
+        "task": "Find out why, and what fixes it."
+      }
+    },
+    {
+      "activity": "m5-db-words",
+      "learn": "learn/02-tables.md"
+    },
+    {
+      "activity": "m5-sql-where",
+      "learn": "learn/03-select-where.md"
+    },
+    {
+      "activity": "m5-sql-like-order",
+      "learn": "learn/04-like-order-by.md"
+    },
+    {
+      "activity": "m5-sql-join",
+      "learn": "learn/05-join-group-by.md"
+    },
+    {
+      "activity": "m5-sqlite-python",
+      "learn": "learn/06-sqlite-from-python.md"
+    },
+    {
+      "activity": "m5-fix-injection",
+      "learn": "learn/07-placeholders.md"
+    },
+    {
+      "activity": "m5-step10-db",
+      "learn": "learn/08-one-connection-per-request.md",
+      "story": {
+        "title": "Move to a database",
+        "scenario": "Time to fix Monday's problem for good. `db.py` sets up a `campus.db` file with an events table and a registrations table.",
+        "task": "Read the events from the database instead of the list."
+      }
+    },
+    {
+      "activity": "m5-predict-commit",
+      "learn": "learn/09-commit.md"
+    },
+    {
+      "activity": "m5-step11-db-register",
+      "story": {
+        "title": "Registrations that last",
+        "scenario": "Events now come from the database, but registrations are still in a list. One restart and they're gone again.",
+        "task": "Save every registration in the registrations table, and stop double sign-ups."
+      }
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m5-step10-db",
+      "m5-step11-db-register"
+    ]
+  }
+}

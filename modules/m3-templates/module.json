@@ -1,0 +1,100 @@
+{
+  "id": "m3-templates",
+  "title": "Templates and style",
+  "description": "Pages from templates with Jinja: values, loops, conditions, filters and one base layout for every page, then a stylesheet that makes the site look real.",
+  "order": 3,
+  "estimated_minutes": 70,
+  "xp_reward": 140,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain why HTML belongs in templates, not in Python strings",
+    "Show values, loops and conditions in a Jinja template",
+    "Change how values look with filters",
+    "Share one layout across pages with template inheritance",
+    "Serve and link a CSS file from the static folder",
+    "Explain how Jinja keeps visitors' text from running as HTML"
+  ],
+  "skills": [
+    "templates",
+    "static"
+  ],
+  "prerequisites": [
+    "m2-routes"
+  ],
+  "levels": [
+    {
+      "activity": "m3-why-templates",
+      "learn": "learn/01-why-templates.md",
+      "story": {
+        "title": "The page is getting messy",
+        "scenario": "The events page works, but the HTML is buried in f-strings. Ms. Priya's student designer wants to change the page and can't find it.",
+        "task": "Learn how templates split the look from the Python."
+      }
+    },
+    {
+      "activity": "m3-predict-value",
+      "learn": "learn/02-showing-values.md"
+    },
+    {
+      "activity": "m3-predict-loop",
+      "learn": "learn/03-loops.md"
+    },
+    {
+      "activity": "m3-fill-if",
+      "learn": "learn/04-conditions.md"
+    },
+    {
+      "activity": "m3-filters",
+      "learn": "learn/05-filters.md"
+    },
+    {
+      "activity": "m3-step4-templates",
+      "learn": "learn/06-render-template.md",
+      "story": {
+        "title": "Templates for Campus Events",
+        "scenario": "Time to clean up. The events list and event page move into the `templates` folder.",
+        "task": "Render both pages from templates."
+      }
+    },
+    {
+      "activity": "m3-order-child",
+      "learn": "learn/07-template-inheritance.md"
+    },
+    {
+      "activity": "m3-step5-base",
+      "story": {
+        "title": "A navigation bar on every page",
+        "scenario": "Visitors land on an event page from a shared link and can't find the other events. Every page needs the same top bar.",
+        "task": "Write the layout once in `base.html`, and make every page extend it."
+      }
+    },
+    {
+      "activity": "m3-static-path",
+      "learn": "learn/08-static-files.md"
+    },
+    {
+      "activity": "m3-step6-style",
+      "learn": "learn/09-css-in-one-minute.md",
+      "story": {
+        "title": "Make it look like a real site",
+        "scenario": "The student designer sent `style.css`: navy bar, white cards, the college's marigold. It just needs linking.",
+        "task": "Link the stylesheet and use its class names."
+      }
+    },
+    {
+      "activity": "m3-predict-escape",
+      "learn": "learn/10-escaping.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m3-step4-templates",
+      "m3-step5-base",
+      "m3-step6-style"
+    ]
+  }
+}

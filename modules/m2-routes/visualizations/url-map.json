@@ -1,0 +1,84 @@
+{
+  "description": "Flask's URL map links each view name to its path. url_for looks a name up and fills in the values.",
+  "structures": [
+    {
+      "id": "urlmap",
+      "kind": "hash-map",
+      "label": "URL map: view name to path"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Each @app.route line adds one entry: the view's name and its path.",
+      "state": {
+        "urlmap": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "home",
+              "value": "/"
+            },
+            {
+              "key": "events",
+              "value": "/events"
+            },
+            {
+              "key": "event_detail",
+              "value": "/events/<int:event_id>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": "url_for(\"events\") finds \"events\" and gives back /events.",
+      "state": {
+        "urlmap": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "home",
+              "value": "/"
+            },
+            {
+              "key": "events",
+              "value": "/events"
+            },
+            {
+              "key": "event_detail",
+              "value": "/events/<int:event_id>"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "urlmap/1"
+      ]
+    },
+    {
+      "caption": "url_for(\"event_detail\", event_id=2) finds the rule and puts 2 in place of <int:event_id>: /events/2.",
+      "state": {
+        "urlmap": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "home",
+              "value": "/"
+            },
+            {
+              "key": "events",
+              "value": "/events"
+            },
+            {
+              "key": "event_detail",
+              "value": "/events/2"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "urlmap/2"
+      ]
+    }
+  ]
+}

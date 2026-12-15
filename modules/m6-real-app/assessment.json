@@ -1,0 +1,41 @@
+{
+  "id": "m6-check",
+  "title": "A real app: checkpoint",
+  "description": "Blueprints, APIs, sessions, decorators, error handlers, tests and going live.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 30,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m6-blueprint",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-predict-session",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m6-order-decorator",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m6-error-handler",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m6-app-factory",
+      "points": 10,
+      "required": false
+    },
+    {
+      "activity_id": "m6-going-live",
+      "points": 15,
+      "required": true
+    }
+  ]
+}

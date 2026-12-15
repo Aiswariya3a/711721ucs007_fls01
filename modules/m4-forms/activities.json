@@ -1,0 +1,412 @@
+[
+  {
+    "id": "m4-greet-args",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read the query string",
+    "prompt": "Change `/greet` so `/greet?name=Asha` answers `Hello, Asha!` and `/greet` with no name answers `Hello, friend!`.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n\n@app.route(\"/greet\")\ndef greet():\n    # Read \"name\" from the query string; use \"friend\" when it is missing.\n    return \"Hello!\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/greet?name=Asha",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/greet?name=Asha\").get_data(as_text=True)\nassert text == \"Hello, Asha!\", f\"Got {text!r}\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "/greet with no name",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/greet\").get_data(as_text=True)\nassert text == \"Hello, friend!\", f\"Got {text!r}: use request.args.get(\\\"name\\\", \\\"friend\\\")\"\n"
+      }
+    ],
+    "hints": [
+      "`request.args.get(\"name\", \"friend\")`"
+    ]
+  },
+  {
+    "id": "m4-step7-search",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 7: Search events",
+    "prompt": "Add a search box to the events page. `/events?q=…` shows only events whose title contains the search text, ignoring capital letters. When nothing matches, show `No events match`. Keep the search text in the box. Try `/events?q=work` in **Preview**.",
+    "learn": "In the view:\n\n```python\nq = request.args.get(\"q\", \"\").strip()\nfound = [e for e in EVENTS if q.lower() in e[\"title\"].lower()]\nreturn render_template(\"events.html\", events=found, q=q)\n```\n\nEvery title contains the empty string, so with no `q` all events show. In the\ntemplate, Jinja's `{% for %}` can have an `{% else %}` that runs when the list is\nempty:\n\n```text\n{% for event in events %} … {% else %}\n  <li class=\"card\">No events match \"{{ q }}\".</li>\n{% endfor %}\n```\n",
+    "project": "campus-events",
+    "step": 7,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/events?q=python finds only the Python Buildathon",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events?q=python\").get_data(as_text=True)\nassert \"Python Buildathon\" in text, \"Search for 'python' should find Python Buildathon\"\nassert \"Web Design Workshop\" not in text, \"Show only the events that match\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Capital letters don't matter",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events?q=WEB\").get_data(as_text=True)\nassert \"Web Design Workshop\" in text, \"Compare with .lower() on both sides\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "No search shows every event",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import EVENTS\ntext = app.test_client().get(\"/events\").get_data(as_text=True)\nassert all(e[\"title\"] in text for e in EVENTS), \"With no q, show every event\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "No match says so",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events?q=zzz\").get_data(as_text=True)\nassert \"No events match\" in text, \"Show 'No events match' when the list is empty\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "The page has a search form that keeps the text",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events?q=git\").get_data(as_text=True)\nassert \"<form\" in text and 'name=\"q\"' in text, 'Add a <form> with <input name=\"q\">'\nassert 'value=\"git\"' in text, 'Keep the search text: value=\"{{ q }}\"'\n"
+      }
+    ],
+    "hints": [
+      "Import `request` from `flask`.",
+      "`q.lower() in e[\"title\"].lower()` is True when the title contains q.",
+      "Pass `q` to the template so the input can show it: `value=\"{{ q }}\"`."
+    ]
+  },
+  {
+    "id": "m4-fill-form",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: a POST form",
+    "prompt": "Complete the form so it sends the visitor's email with POST to `/subscribe`, where the view reads `request.form[\"email\"]`.",
+    "template": "<form method=\"{{method}}\" action=\"{{action}}\">\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"{{field}}\">\n  <button type=\"submit\">Subscribe</button>\n</form>",
+    "blanks": [
+      {
+        "id": "method",
+        "accepted": [
+          "post",
+          "POST"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "action",
+        "accepted": [
+          "/subscribe"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "field",
+        "accepted": [
+          "email"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The input's `name` is the key the view reads.",
+      "`action` is the address the form goes to."
+    ]
+  },
+  {
+    "id": "m4-predict-methods",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: methods",
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route(\"/register\", methods=[\"GET\", \"POST\"])\ndef register():\n    if request.method == \"POST\":\n        return \"Saved \" + request.form[\"name\"]\n    return \"Show the form\"\n\n@app.route(\"/events\")\ndef events():\n    return \"All events\"\n\nclient = app.test_client()\nprint(client.get(\"/register\").get_data(as_text=True))\nprint(client.post(\"/register\", data={\"name\": \"Asha\"}).get_data(as_text=True))\nprint(client.post(\"/events\").status_code)\n",
+    "expected_output": "Show the form\nSaved Asha\n405",
+    "hints": [
+      "`/events` lists no methods, so it accepts GET only."
+    ]
+  },
+  {
+    "id": "m4-feedback-form",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Read a POST form",
+    "prompt": "Finish `/feedback`: read `name` from the form without spaces at the ends. If it is empty, answer `Please enter your name.` with status 400. Otherwise answer `Thanks, <name>!`.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n\n@app.post(\"/feedback\")\ndef feedback():\n    # Read \"name\" from the form, without spaces at the ends.\n    # Empty: return \"Please enter your name.\" with status 400.\n    # Otherwise: return \"Thanks, <name>!\"\n    return \"Thanks!\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A name gets a thank-you",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/feedback\", data={\"name\": \" Ravi \"})\nassert r.status_code == 200 and r.get_data(as_text=True) == \"Thanks, Ravi!\", f\"Got {r.status_code} {r.get_data(as_text=True)!r}\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "An empty name gets 400",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/feedback\", data={\"name\": \"   \"})\nassert r.status_code == 400, f\"Answer 400, not {r.status_code}\"\nassert r.get_data(as_text=True) == \"Please enter your name.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "A missing name gets 400",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().post(\"/feedback\", data={}).status_code == 400, \"Use request.form.get(\\\"name\\\", \\\"\\\")\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "`request.form.get(\"name\", \"\").strip()`",
+      "`return \"Please enter your name.\", 400`"
+    ]
+  },
+  {
+    "id": "m4-order-prg",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: Post/Redirect/Get",
+    "prompt": "A student registers for an event. Put what happens in order.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "The browser sends GET /events/1"
+      },
+      {
+        "id": "i1",
+        "text": "The browser sends POST /events/1/register with the form data"
+      },
+      {
+        "id": "i5",
+        "text": "Flask answers 200 with the event page showing the new count"
+      },
+      {
+        "id": "i3",
+        "text": "Flask answers 302 with Location: /events/1"
+      },
+      {
+        "id": "i2",
+        "text": "Flask checks the data and saves the registration"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "hints": [
+      "The browser follows a redirect with a GET."
+    ]
+  },
+  {
+    "id": "m4-step8-register",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 8: Register for an event",
+    "prompt": "Add a registration form to the event page: `name` and `email`, sent with POST to `/events/<id>/register`. The view saves `{\"event_id\", \"name\", \"email\"}` in `REGISTRATIONS` and redirects back to the event page. The event page shows `N registered · M seats left`.",
+    "learn": "The view, POST only:\n\n```python\n@app.post(\"/events/<int:event_id>/register\")\ndef register(event_id):\n    event = find_event(event_id)\n    if event is None:\n        abort(404)\n    REGISTRATIONS.append({\n        \"event_id\": event_id,\n        \"name\": request.form.get(\"name\", \"\").strip(),\n        \"email\": request.form.get(\"email\", \"\").strip(),\n    })\n    return redirect(url_for(\"event_detail\", event_id=event_id))\n```\n\nIn `event_detail`, count this event's registrations and pass `registered=` to the\ntemplate, which shows `{{ registered }} registered · {{ event.seats - registered }} seats left`.\n",
+    "project": "campus-events",
+    "step": 8,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The event page has the registration form",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events/1\").get_data(as_text=True)\nassert 'method=\"post\"' in text.lower(), 'The form needs method=\"post\"'\nassert 'action=\"/events/1/register\"' in text, \"Send the form to /events/1/register (use url_for)\"\nassert 'name=\"name\"' in text and 'name=\"email\"' in text, 'Add <input name=\"name\"> and <input name=\"email\">'\n"
+      },
+      {
+        "id": "t2",
+        "name": "Registering redirects to the event page",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/events/1/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\nassert r.status_code == 302, f\"After saving, redirect (302); got {r.status_code}\"\nassert r.headers[\"Location\"].endswith(\"/events/1\"), f\"Redirect to /events/1, not {r.headers['Location']}\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The registration is saved",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import REGISTRATIONS\napp.test_client().post(\"/events/2/register\", data={\"name\": \"Ravi\", \"email\": \"ravi@college.edu\"})\nassert {\"event_id\": 2, \"name\": \"Ravi\", \"email\": \"ravi@college.edu\"} in REGISTRATIONS, f\"REGISTRATIONS is {REGISTRATIONS}\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "The event page counts registrations and seats left",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/events/3/register\", data={\"name\": \"Meena\", \"email\": \"meena@college.edu\"})\ntext = c.get(\"/events/3\").get_data(as_text=True)\nassert \"1 registered\" in text, \"Show '1 registered' after one registration\"\nassert \"29 seats left\" in text, \"Show the seats left: 30 - 1 = 29\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "The register address accepts POST only",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/events/1/register\").status_code == 405, \"Use @app.post for the register route\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "Import `redirect` and `url_for` from `flask`, and `REGISTRATIONS` from `data`.",
+      "Count with `len([r for r in REGISTRATIONS if r[\"event_id\"] == event_id])`.",
+      "`action=\"{{ url_for('register', event_id=event.id) }}\"` builds the form's address."
+    ]
+  },
+  {
+    "id": "m4-likes-redirect",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Redirect after POST",
+    "prompt": "Pressing refresh after liking adds another like. Change `/like` so it redirects to the home page after counting.",
+    "language": "python",
+    "starter_code": "from flask import Flask, redirect, url_for\n\napp = Flask(__name__)\n\nlikes = {\"count\": 0}\n\n\n@app.route(\"/\")\ndef home():\n    return f\"Likes: {likes['count']}\"\n\n\n@app.post(\"/like\")\ndef like():\n    likes[\"count\"] += 1\n    return f\"Likes: {likes['count']}\"   # Post/Redirect/Get: redirect to home instead\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "POST /like redirects to /",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/like\")\nassert r.status_code == 302, f\"Redirect after the POST; got {r.status_code}\"\nassert r.headers[\"Location\"] == \"/\", f\"Redirect to / (url_for(\\\"home\\\")), not {r.headers['Location']}\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The like is still counted",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/like\"); c.post(\"/like\")\nassert c.get(\"/\").get_data(as_text=True) == \"Likes: 2\"\n"
+      }
+    ],
+    "hints": [
+      "`return redirect(url_for(\"home\"))`"
+    ]
+  },
+  {
+    "id": "m4-fix-seats",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: a crash on bad input",
+    "prompt": "`/book` crashes with a 500 error when `seats` isn't a number. Make it answer `Seats must be a number.` with status 400 instead, and keep working for numbers.",
+    "language": "python",
+    "starter_code": "from flask import Flask, request\n\napp = Flask(__name__)\n\n\n@app.post(\"/book\")\ndef book():\n    seats = int(request.form.get(\"seats\", \"\"))\n    return f\"Booked {seats} seats\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A number books seats",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/book\", data={\"seats\": \"3\"})\nassert r.get_data(as_text=True) == \"Booked 3 seats\", f\"Got {r.status_code} {r.get_data(as_text=True)!r}\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "Words get 400, not 500",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/book\", data={\"seats\": \"three\"})\nassert r.status_code == 400, f\"Got {r.status_code}: check the text before int()\"\nassert r.get_data(as_text=True) == \"Seats must be a number.\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Nothing typed gets 400",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().post(\"/book\", data={}).status_code == 400\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "`text.isdigit()` is True only for digits.",
+      "Check first, then call `int(text)`."
+    ]
+  },
+  {
+    "id": "m4-step9-validate",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 9: Check what people type",
+    "prompt": "Before saving a registration, check it. If the name is empty: `Please enter your name.` If the email has no `@`: `Please enter a valid email.` If no seats are left: `Sorry, this event is full.` Show the message on the event page with status 400, and don't save.",
+    "learn": "```python\nerror = None\nif not name:\n    error = \"Please enter your name.\"\nelif \"@\" not in email:\n    error = \"Please enter a valid email.\"\nelif registered >= event[\"seats\"]:\n    error = \"Sorry, this event is full.\"\nif error:\n    return render_template(\"event.html\", event=event,\n                           registered=registered, error=error), 400\n```\n\nAbove the form in `event.html`:\n`{% if error %}<p class=\"error\">{{ error }}</p>{% endif %}`\n",
+    "project": "campus-events",
+    "step": 9,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "An empty name is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/events/1/register\", data={\"name\": \"  \", \"email\": \"a@b.c\"})\nassert r.status_code == 400, f\"Answer 400 for an empty name, not {r.status_code}\"\nassert \"Please enter your name.\" in r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t2",
+        "name": "An email without @ is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/events/1/register\", data={\"name\": \"Asha\", \"email\": \"asha.college.edu\"})\nassert r.status_code == 400, f\"Answer 400 for a bad email, not {r.status_code}\"\nassert \"Please enter a valid email.\" in r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t3",
+        "name": "A full event is refused",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nfor n in range(2):\n    c.post(\"/events/4/register\", data={\"name\": f\"P{n}\", \"email\": f\"p{n}@x.in\"})\nr = c.post(\"/events/4/register\", data={\"name\": \"Late\", \"email\": \"late@x.in\"})\nassert r.status_code == 400, \"The Robotics Club Demo has 2 seats: the third registration should get 400\"\nassert \"Sorry, this event is full.\" in r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Refused registrations aren't saved",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import REGISTRATIONS\nc = app.test_client()\nc.post(\"/events/2/register\", data={\"name\": \"\", \"email\": \"x@y.z\"})\nc.post(\"/events/2/register\", data={\"name\": \"X\", \"email\": \"nope\"})\nassert not [r for r in REGISTRATIONS if r[\"event_id\"] == 2], \"Return the error before saving\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "The error page still shows the form",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().post(\"/events/1/register\", data={\"name\": \"\", \"email\": \"\"}).get_data(as_text=True)\nassert 'name=\"email\"' in text and \"Python Buildathon\" in text, \"Render event.html with the error, so the visitor can try again\"\n",
+        "visible": false
+      },
+      {
+        "id": "t6",
+        "name": "Good registrations still work",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().post(\"/events/1/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\nassert r.status_code == 302, \"A valid registration should still redirect\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "Read and `.strip()` both fields first, then check them in order.",
+      "`return render_template(...), 400` sends the page with status 400.",
+      "Count this event's registrations before checking whether it is full."
+    ]
+  }
+]

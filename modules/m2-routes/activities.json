@@ -1,0 +1,355 @@
+[
+  {
+    "id": "m2-about-route",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Add an About page",
+    "prompt": "Add a second route: `/about` returns `We run buildathons, workshops and FDPs.` Keep the home page working.",
+    "language": "python",
+    "starter_code": "from flask import Flask\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef home():\n    return \"Welcome to Campus Events\"\n\n\n# Add a route for /about here.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "GET /about answers with the text",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/about\")\nassert r.status_code == 200, f\"GET /about gave {r.status_code}\"\nassert r.get_data(as_text=True) == \"We run buildathons, workshops and FDPs.\", \"Check the text, including the full stop\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "GET / still works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/\").status_code == 200, \"Keep the home route\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The two views have different names",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert len(app.view_functions) >= 3, \"Each route needs its own function name\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "Copy the shape of the home route: a decorator line, then a function.",
+      "Give the new function its own name, such as `about`."
+    ]
+  },
+  {
+    "id": "m2-fill-variable",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: a value from the URL",
+    "prompt": "Complete the route so `/hello/Asha` shows `Hello, Asha!`.",
+    "template": "@app.route(\"/hello/<{{part}}>\")\ndef hello({{param}}):\n    return f\"Hello, {name}!\"",
+    "blanks": [
+      {
+        "id": "part",
+        "accepted": [
+          "name"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "param",
+        "accepted": [
+          "name"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The f-string uses `name`, so the part of the URL and the parameter must be called `name` too."
+    ]
+  },
+  {
+    "id": "m2-converters",
+    "type": "matching",
+    "version": 1,
+    "title": "Converters",
+    "prompt": "With the route `@app.route(\"/events/<int:event_id>\")`, match each address to what happens.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`/events/3`"
+      },
+      {
+        "id": "l2",
+        "text": "`/events/abc`"
+      },
+      {
+        "id": "l3",
+        "text": "`/events/3.5`"
+      },
+      {
+        "id": "l4",
+        "text": "`/events/`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "404: `3.5` isn't a whole number"
+      },
+      {
+        "id": "r1",
+        "text": "`event_detail(3)` runs with the number 3"
+      },
+      {
+        "id": "r4",
+        "text": "404: the id is missing"
+      },
+      {
+        "id": "r2",
+        "text": "404: `abc` isn't a whole number"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "hints": [
+      "`int` matches digits only."
+    ]
+  },
+  {
+    "id": "m2-json-status",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Answer with JSON",
+    "prompt": "Add a route `/api/status` that returns a dictionary: `\"app\"` is `\"Campus Events\"` and `\"events\"` is how many events are in `EVENTS`.",
+    "language": "python",
+    "starter_code": "from flask import Flask\n\napp = Flask(__name__)\n\nEVENTS = [\"Python Buildathon\", \"Web Design Workshop\", \"Git and GitHub FDP\"]\n\n\n# Add the /api/status route here.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "GET /api/status answers JSON",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/api/status\")\nassert r.status_code == 200, f\"GET /api/status gave {r.status_code}\"\nassert r.is_json, \"Return a dictionary, not a string, so Flask sends JSON\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The JSON has the app name and the number of events",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "data = app.test_client().get(\"/api/status\").get_json()\nassert data.get(\"app\") == \"Campus Events\", f\"app should be 'Campus Events', got {data.get('app')!r}\"\nassert data.get(\"events\") == 3, f\"events should be 3, got {data.get('events')!r}\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The count follows the list",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "EVENTS.append(\"Extra\")\nassert app.test_client().get(\"/api/status\").get_json()[\"events\"] == 4, \"Use len(EVENTS), don't type 3\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "`return {\"app\": \"Campus Events\", \"events\": len(EVENTS)}`"
+    ]
+  },
+  {
+    "id": "m2-step2-list",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 2: List the events",
+    "prompt": "Add a route for `/events` that shows the heading **Upcoming events** and one `<li>` per event in `EVENTS`, with its title and date. Check it in **Preview** at `/events`.",
+    "learn": "`data.py` holds the events as a list of dictionaries. Bring them into `app.py`:\n\n```python\nfrom data import EVENTS\n```\n\nThen build the page with a loop:\n\n```python\nitems = \"\"\nfor event in EVENTS:\n    items += f\"<li>{event['title']} on {event['date']}</li>\"\nreturn f\"<h1>Upcoming events</h1><ul>{items}</ul>\"\n```\n",
+    "project": "campus-events",
+    "step": 2,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "GET /events answers 200",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/events\")\nassert r.status_code == 200, f\"GET /events gave {r.status_code}. Add @app.route(\\\"/events\\\").\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The page has the heading Upcoming events",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events\").get_data(as_text=True)\nassert \"Upcoming events\" in text, \"Add the heading: <h1>Upcoming events</h1>\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "Every event's title and date is listed",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import EVENTS\ntext = app.test_client().get(\"/events\").get_data(as_text=True)\nfor e in EVENTS:\n    assert e[\"title\"] in text, f\"{e['title']} is missing from /events\"\n    assert e[\"date\"] in text, f\"The date of {e['title']} ({e['date']}) is missing\"\nassert text.count(\"<li>\") == len(EVENTS), f\"Expected {len(EVENTS)} <li> items, found {text.count('<li>')}\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "The home page still works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert \"Welcome to Campus Events\" in app.test_client().get(\"/\").get_data(as_text=True), \"Keep the / route from step 1\"\n",
+        "visible": false
+      }
+    ],
+    "files": {
+      "data.py": "# The events our college runs this term. Each event is a dictionary.\nEVENTS = [\n    {\"id\": 1, \"title\": \"Python Buildathon\", \"date\": \"2027-01-08\", \"place\": \"Lab 3\", \"seats\": 40},\n    {\"id\": 2, \"title\": \"Web Design Workshop\", \"date\": \"2027-01-15\", \"place\": \"Seminar Hall\", \"seats\": 25},\n    {\"id\": 3, \"title\": \"Git and GitHub FDP\", \"date\": \"2027-01-22\", \"place\": \"Lab 1\", \"seats\": 30},\n    {\"id\": 4, \"title\": \"Robotics Club Demo\", \"date\": \"2027-01-29\", \"place\": \"Workshop Bay\", \"seats\": 2},\n]\n\n# Everyone who signs up for an event. Empty when the app starts.\nREGISTRATIONS = []\n"
+    },
+    "hints": [
+      "`from data import EVENTS` goes at the top of `app.py`, under the Flask import.",
+      "Inside the f-string, use single quotes for the key: `event['title']`.",
+      "Return the whole page once, after the loop has finished."
+    ]
+  },
+  {
+    "id": "m2-fill-url-for",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: url_for",
+    "prompt": "The view for `/events/<int:event_id>` is called `event_detail`. Complete the line so `link` is `/events/4`.",
+    "template": "link = url_for(\"{{name}}\", {{param}}=4)",
+    "blanks": [
+      {
+        "id": "name",
+        "accepted": [
+          "event_detail"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "param",
+        "accepted": [
+          "event_id"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "`url_for` takes the function's name, not the path.",
+      "Each value in the path is passed by its name in `<…>`."
+    ]
+  },
+  {
+    "id": "m2-step3-detail",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 3: A page for each event",
+    "prompt": "Add a route `/events/<int:event_id>` that shows that event's title in an `<h1>`, its date and place, and its seats. For an id that doesn't exist, answer 404. Try `/events/2` and `/events/99` in **Preview**.",
+    "learn": "One route serves every event. The converter `int` gives you the id as a number:\n\n```python\n@app.route(\"/events/<int:event_id>\")\ndef event_detail(event_id):\n    for event in EVENTS:\n        if event[\"id\"] == event_id:\n            return f\"<h1>{event['title']}</h1> …\"\n    abort(404)\n```\n\nImport `abort` from `flask` too. Name the function `event_detail`: later steps link to it\nby that name.\n",
+    "project": "campus-events",
+    "step": 3,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "/events/2 shows the Web Design Workshop",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/events/2\")\nassert r.status_code == 200, f\"GET /events/2 gave {r.status_code}\"\ntext = r.get_data(as_text=True)\nassert \"<h1>Web Design Workshop</h1>\" in text.replace(\"<h1> \", \"<h1>\").replace(\" </h1>\", \"</h1>\"), \"Show the title in an <h1>\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The page shows the date, place and seats",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events/1\").get_data(as_text=True)\nfor part in (\"2027-01-08\", \"Lab 3\", \"40\"):\n    assert part in text, f\"/events/1 should show {part}\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "An unknown id answers 404",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/events/99\")\nassert r.status_code == 404, f\"GET /events/99 gave {r.status_code}; use abort(404) after the loop\"\n"
+      },
+      {
+        "id": "t4",
+        "name": "A word instead of a number answers 404",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/events/abc\")\nassert r.status_code == 404, \"Use the int converter: <int:event_id>\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "The view is called event_detail",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert \"event_detail\" in app.view_functions, \"Name the view function event_detail\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "`event_id` is already a number, so compare it with `event[\"id\"]` directly.",
+      "`abort(404)` goes after the loop, not inside it, so it runs only when nothing matched."
+    ]
+  },
+  {
+    "id": "m2-predict-status",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: status codes",
+    "prompt": "Flask's **test client** sends requests to an app without a browser. What does this program print?",
+    "language": "python",
+    "code": "from flask import Flask, abort\n\napp = Flask(__name__)\n\n@app.route(\"/events/<int:event_id>\")\ndef event_detail(event_id):\n    if event_id > 3:\n        abort(404)\n    return f\"Event {event_id}\"\n\nclient = app.test_client()\nprint(client.get(\"/events/2\").status_code)\nprint(client.get(\"/events/5\").status_code)\nprint(client.get(\"/events/two\").status_code)\nprint(client.get(\"/events/2\").get_data(as_text=True))\n",
+    "expected_output": "200\n404\n404\nEvent 2",
+    "hints": [
+      "`two` isn't a whole number, so the route doesn't even match.",
+      "`get_data(as_text=True)` is the page's text."
+    ]
+  },
+  {
+    "id": "m2-fix-endpoint",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: two views, one name",
+    "prompt": "This app stops with `AssertionError: View function mapping is overwriting an existing endpoint function: home`. Fix it so both `/` and `/contact` work.",
+    "language": "python",
+    "starter_code": "from flask import Flask\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef home():\n    return \"Welcome to Campus Events\"\n\n\n@app.route(\"/contact\")\ndef home():\n    return \"Write to events@college.edu\"\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The app starts, and / works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert app.test_client().get(\"/\").get_data(as_text=True) == \"Welcome to Campus Events\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "/contact shows the email address",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/contact\").get_data(as_text=True)\nassert text == \"Write to events@college.edu\", f\"/contact said {text!r}\"\n"
+      }
+    ],
+    "hints": [
+      "Read the last line of the error: which name is used twice?",
+      "Rename the second function, for example to `contact`."
+    ]
+  }
+]

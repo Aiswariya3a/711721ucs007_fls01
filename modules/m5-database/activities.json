@@ -1,0 +1,402 @@
+[
+  {
+    "id": "m5-why-db",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why a database?",
+    "prompt": "Campus Events keeps registrations in a Python list. The college restarts the server every night. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every registration is lost at each restart.",
+        "explanation": "Right: a list lives in memory, and memory is cleared when the program stops."
+      },
+      {
+        "id": "b",
+        "text": "The list is saved automatically in `data.py`.",
+        "explanation": "Python never rewrites your source files."
+      },
+      {
+        "id": "c",
+        "text": "Flask saves the list in the browser.",
+        "explanation": "The browser only gets pages."
+      },
+      {
+        "id": "d",
+        "text": "Nothing: lists last forever."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m5-db-words",
+    "type": "matching",
+    "version": 1,
+    "title": "Database words",
+    "prompt": "Match each word to its meaning in the Campus Events database.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "table"
+      },
+      {
+        "id": "l2",
+        "text": "row"
+      },
+      {
+        "id": "l3",
+        "text": "column"
+      },
+      {
+        "id": "l4",
+        "text": "primary key"
+      },
+      {
+        "id": "l5",
+        "text": "foreign key"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "`id`: the number that names exactly one row"
+      },
+      {
+        "id": "r1",
+        "text": "`events` or `registrations`"
+      },
+      {
+        "id": "r5",
+        "text": "`registrations.event_id`: points at a row of `events`"
+      },
+      {
+        "id": "r2",
+        "text": "one event, such as the Python Buildathon"
+      },
+      {
+        "id": "r3",
+        "text": "one fact for every row, such as `seats`"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      },
+      {
+        "left": "l5",
+        "right": "r5"
+      }
+    ]
+  },
+  {
+    "id": "m5-sql-where",
+    "type": "sql-query",
+    "version": 1,
+    "title": "SQL: big events",
+    "prompt": "Using the `campus` data, list the `title` and `seats` of every event with **at least 30** seats.",
+    "dataset": "campus",
+    "starter_code": "SELECT ",
+    "expected": {
+      "columns": [
+        "title",
+        "seats"
+      ],
+      "rows": [
+        [
+          "Python Buildathon",
+          40
+        ],
+        [
+          "Git and GitHub FDP",
+          30
+        ],
+        [
+          "Flask Workshop",
+          30
+        ],
+        [
+          "AI Ideas Hackathon",
+          120
+        ]
+      ]
+    },
+    "order_matters": false,
+    "hints": [
+      "At least 30 is `>= 30`.",
+      "`SELECT title, seats FROM events WHERE …;`"
+    ]
+  },
+  {
+    "id": "m5-sql-like-order",
+    "type": "sql-query",
+    "version": 1,
+    "title": "SQL: events in the labs",
+    "prompt": "List the `title` of every event whose place starts with **Lab**, earliest date first.",
+    "dataset": "campus",
+    "starter_code": "SELECT ",
+    "expected": {
+      "columns": [
+        "title"
+      ],
+      "rows": [
+        [
+          "Python Buildathon"
+        ],
+        [
+          "Git and GitHub FDP"
+        ],
+        [
+          "Flask Workshop"
+        ]
+      ]
+    },
+    "order_matters": true,
+    "hints": [
+      "`place LIKE 'Lab%'`",
+      "`ORDER BY date` puts the earliest first."
+    ]
+  },
+  {
+    "id": "m5-sql-join",
+    "type": "sql-query",
+    "version": 1,
+    "title": "SQL: registrations per event",
+    "prompt": "For each event that has registrations, show its `title` and how many people registered, in a column called `registered`.",
+    "dataset": "campus",
+    "starter_code": "SELECT ",
+    "expected": {
+      "columns": [
+        "title",
+        "registered"
+      ],
+      "rows": [
+        [
+          "Python Buildathon",
+          3
+        ],
+        [
+          "Web Design Workshop",
+          1
+        ],
+        [
+          "Git and GitHub FDP",
+          1
+        ],
+        [
+          "Robotics Club Demo",
+          2
+        ],
+        [
+          "AI Ideas Hackathon",
+          3
+        ]
+      ]
+    },
+    "order_matters": false,
+    "hints": [
+      "Join `registrations` to `events` on `events.id = registrations.event_id`.",
+      "`GROUP BY events.id`, then `COUNT(*) AS registered`."
+    ]
+  },
+  {
+    "id": "m5-sqlite-python",
+    "type": "code-editor",
+    "version": 1,
+    "title": "sqlite3 from Python",
+    "prompt": "Print each event with 30 or more seats as `title: seats`, most seats first. Let SQL do the filtering and sorting.",
+    "language": "python",
+    "starter_code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE events (title TEXT, seats INTEGER)\")\ndb.executemany(\n    \"INSERT INTO events VALUES (?, ?)\",\n    [(\"Python Buildathon\", 40), (\"Web Design Workshop\", 25), (\"Git and GitHub FDP\", 30)],\n)\n\n# Print each event with 30 or more seats as \"title: seats\", most seats first.\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints the big events, most seats first",
+        "stdin": "",
+        "expected": {
+          "stdout": "Python Buildathon: 40\nGit and GitHub FDP: 30\n"
+        },
+        "compare": "trimmed"
+      }
+    ],
+    "hints": [
+      "`WHERE seats >= 30 ORDER BY seats DESC`",
+      "`for title, seats in rows:` unpacks each row."
+    ]
+  },
+  {
+    "id": "m5-fix-injection",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: a quote breaks the query",
+    "prompt": "`seats_for(\"Women's Tech Talk\")` crashes, and the last line finds seats for an event that doesn't exist. Fix `seats_for` with a `?` placeholder so the program prints `40`, `60` and `0`.",
+    "language": "python",
+    "starter_code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE events (title TEXT, seats INTEGER)\")\ndb.executemany(\n    \"INSERT INTO events VALUES (?, ?)\",\n    [(\"Python Buildathon\", 40), (\"Women's Tech Talk\", 60)],\n)\n\n\ndef seats_for(title):\n    row = db.execute(f\"SELECT seats FROM events WHERE title = '{title}'\").fetchone()\n    return row[0] if row else 0\n\n\nprint(seats_for(\"Python Buildathon\"))\nprint(seats_for(\"Women's Tech Talk\"))\nprint(seats_for(\"x' OR '1'='1\"))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 40, 60 and 0",
+        "stdin": "",
+        "expected": {
+          "stdout": "40\n60\n0\n"
+        },
+        "compare": "trimmed"
+      }
+    ],
+    "hints": [
+      "The apostrophe in Women's ends the SQL text early.",
+      "`db.execute(\"SELECT seats FROM events WHERE title = ?\", (title,))`"
+    ]
+  },
+  {
+    "id": "m5-step10-db",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 10: Events from the database",
+    "prompt": "In `db.py`, write `all_events(q)` and `get_event(event_id)` with SQL and `?` placeholders. In `app.py`, call `init_db()` and `app.teardown_appcontext(close_db)`, and use these functions instead of `EVENTS`. Every page should work as before.",
+    "learn": "```python\ndef all_events(q=\"\"):\n    return get_db().execute(\n        \"SELECT * FROM events WHERE title LIKE ? ORDER BY date\", (f\"%{q}%\",)\n    ).fetchall()\n\ndef get_event(event_id):\n    return get_db().execute(\n        \"SELECT * FROM events WHERE id = ?\", (event_id,)\n    ).fetchone()\n```\n\n`fetchone()` gives `None` when no row matches, so `get_event` works with your 404 check.\nRegistrations stay in the list until step 11.\n",
+    "project": "campus-events",
+    "step": 10,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "all_events returns the events, earliest first",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import db as dbm\nwith app.app_context():\n    rows = dbm.all_events()\n    titles = [r[\"title\"] for r in rows]\nassert len(titles) == 4, f\"all_events() returned {len(titles)} rows, expected 4\"\nassert titles[0] == \"Python Buildathon\" and titles[-1] == \"Robotics Club Demo\", \"ORDER BY date\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "all_events searches titles",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import db as dbm\nwith app.app_context():\n    titles = [r[\"title\"] for r in dbm.all_events(\"GIT\")]\nassert titles == [\"Git and GitHub FDP\"], f\"all_events('GIT') gave {titles}: use LIKE with %q%\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The events page reads the database",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, db as dbm\ncon = sqlite3.connect(dbm.DATABASE)\ncon.execute(\"INSERT INTO events (title, date, place, seats) VALUES ('Flask Workshop', '2027-02-05', 'Lab 3', 30)\")\ncon.commit(); con.close()\ntext = app.test_client().get(\"/events\").get_data(as_text=True)\nassert \"Flask Workshop\" in text, \"/events should list what's in the database: call all_events(q) in the view\"\nassert \"Robotics Club Demo\" in text\n"
+      },
+      {
+        "id": "t4",
+        "name": "Search still works",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/events?q=work\").get_data(as_text=True)\nassert \"Web Design Workshop\" in text and \"Python Buildathon\" not in text, \"Pass q to all_events\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "Event pages come from the database",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\ntext = c.get(\"/events/2\").get_data(as_text=True)\nassert \"Web Design Workshop\" in text and \"Seminar Hall\" in text, \"/events/2 should use get_event(2)\"\nassert c.get(\"/events/99\").status_code == 404, \"get_event returns None for a missing id: keep abort(404)\"\n"
+      },
+      {
+        "id": "t6",
+        "name": "Quotes in a search don't break it",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/events?q=it's\")\nassert r.status_code == 200, \"Use a ? placeholder, not an f-string, in the SQL\"\n",
+        "visible": false
+      }
+    ],
+    "files": {
+      "db.py": "import sqlite3\n\nfrom flask import g\n\nDATABASE = \"campus.db\"\n\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS events (\n    id INTEGER PRIMARY KEY,\n    title TEXT NOT NULL,\n    date TEXT NOT NULL,\n    place TEXT NOT NULL,\n    seats INTEGER NOT NULL\n);\nCREATE TABLE IF NOT EXISTS registrations (\n    id INTEGER PRIMARY KEY,\n    event_id INTEGER NOT NULL REFERENCES events (id),\n    name TEXT NOT NULL,\n    email TEXT NOT NULL\n);\n\"\"\"\n\nSEED = [\n    (\"Python Buildathon\", \"2027-01-08\", \"Lab 3\", 40),\n    (\"Web Design Workshop\", \"2027-01-15\", \"Seminar Hall\", 25),\n    (\"Git and GitHub FDP\", \"2027-01-22\", \"Lab 1\", 30),\n    (\"Robotics Club Demo\", \"2027-01-29\", \"Workshop Bay\", 2),\n]\n\n\ndef init_db():\n    \"\"\"Create the tables, and add the four events the first time.\"\"\"\n    db = sqlite3.connect(DATABASE)\n    db.executescript(SCHEMA)\n    if db.execute(\"SELECT COUNT(*) FROM events\").fetchone()[0] == 0:\n        db.executemany(\n            \"INSERT INTO events (title, date, place, seats) VALUES (?, ?, ?, ?)\", SEED\n        )\n    db.commit()\n    db.close()\n\n\ndef get_db():\n    \"\"\"One connection per request, kept in g.\"\"\"\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DATABASE)\n        g.db.row_factory = sqlite3.Row\n    return g.db\n\n\ndef close_db(error=None):\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()\n\n\n# ---- Step 10 -------------------------------------------------------------\n\ndef all_events(q=\"\"):\n    \"\"\"Every event whose title contains q (any case), earliest first.\"\"\"\n    # Step 10: write the SELECT. Use a ? placeholder for the search text.\n    return []\n\n\ndef get_event(event_id):\n    \"\"\"The event with this id, or None.\"\"\"\n    # Step 10: write the SELECT and return fetchone().\n    return None\n\n\n# ---- Step 11 -------------------------------------------------------------\n\ndef count_registrations(event_id):\n    \"\"\"How many people registered for this event.\"\"\"\n    # Step 11\n    return 0\n\n\ndef is_registered(event_id, email):\n    \"\"\"True if this email already registered for this event.\"\"\"\n    # Step 11\n    return False\n\n\ndef add_registration(event_id, name, email):\n    \"\"\"Save one registration.\"\"\"\n    # Step 11: INSERT, then commit.\n"
+    },
+    "hints": [
+      "The search value needs the `%` signs around it: `(f\"%{q}%\",)`.",
+      "Import `all_events`, `get_event`, `init_db` and `close_db` from `db` in `app.py`.",
+      "Rows work like dictionaries: `event[\"seats\"]`."
+    ]
+  },
+  {
+    "id": "m5-predict-commit",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: commit",
+    "prompt": "Two connections open the same database file. What does this program print?",
+    "language": "python",
+    "code": "import sqlite3\n\na = sqlite3.connect(\"demo.db\")\na.execute(\"CREATE TABLE registrations (name TEXT)\")\na.commit()\n\nb = sqlite3.connect(\"demo.db\")\na.execute(\"INSERT INTO registrations VALUES ('Asha')\")\nprint(b.execute(\"SELECT COUNT(*) FROM registrations\").fetchone()[0])\na.commit()\nprint(b.execute(\"SELECT COUNT(*) FROM registrations\").fetchone()[0])\n",
+    "expected_output": "0\n1",
+    "hints": [
+      "Until `a.commit()`, the new row is only visible to `a`."
+    ]
+  },
+  {
+    "id": "m5-step11-db-register",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 11: Save registrations for good",
+    "prompt": "In `db.py`, write `count_registrations`, `is_registered` and `add_registration`. Use them in `app.py` instead of the `REGISTRATIONS` list. Also refuse a second registration with the same email for the same event: `This email is already registered.` (status 400).",
+    "learn": "```python\ndef count_registrations(event_id):\n    return get_db().execute(\n        \"SELECT COUNT(*) FROM registrations WHERE event_id = ?\", (event_id,)\n    ).fetchone()[0]\n\ndef add_registration(event_id, name, email):\n    db = get_db()\n    db.execute(\n        \"INSERT INTO registrations (event_id, name, email) VALUES (?, ?, ?)\",\n        (event_id, name, email),\n    )\n    db.commit()\n```\n\n`is_registered` is a SELECT with `WHERE event_id = ? AND email = ?`: it is True when\n`fetchone()` finds a row. Check it after the email check and before the seats check.\n",
+    "project": "campus-events",
+    "step": 11,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "A registration is saved in the database",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import sqlite3, db as dbm\nr = app.test_client().post(\"/events/1/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\nassert r.status_code == 302, f\"Got {r.status_code}\"\ncon = sqlite3.connect(dbm.DATABASE)\nrows = con.execute(\"SELECT event_id, name, email FROM registrations\").fetchall()\nassert rows == [(1, \"Asha\", \"asha@college.edu\")], f\"The registrations table has {rows}: did you commit?\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The event page counts from the database",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/events/3/register\", data={\"name\": \"Ravi\", \"email\": \"ravi@college.edu\"})\nc.post(\"/events/3/register\", data={\"name\": \"Meena\", \"email\": \"meena@college.edu\"})\ntext = c.get(\"/events/3\").get_data(as_text=True)\nassert \"2 registered\" in text and \"28 seats left\" in text, \"Use count_registrations(event_id)\"\n"
+      },
+      {
+        "id": "t3",
+        "name": "The same email can't register twice",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nc.post(\"/events/2/register\", data={\"name\": \"Asha\", \"email\": \"asha@college.edu\"})\nr = c.post(\"/events/2/register\", data={\"name\": \"Asha D\", \"email\": \"asha@college.edu\"})\nassert r.status_code == 400, f\"A second registration with the same email should get 400, not {r.status_code}\"\nassert \"This email is already registered.\" in r.get_data(as_text=True)\n"
+      },
+      {
+        "id": "t4",
+        "name": "Earlier checks still work",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = app.test_client()\nassert c.post(\"/events/1/register\", data={\"name\": \"\", \"email\": \"a@b.c\"}).status_code == 400\nfor n in range(2):\n    c.post(\"/events/4/register\", data={\"name\": f\"P{n}\", \"email\": f\"p{n}@x.in\"})\nr = c.post(\"/events/4/register\", data={\"name\": \"Late\", \"email\": \"late@x.in\"})\nassert \"Sorry, this event is full.\" in r.get_data(as_text=True), \"Keep the full-event check, using the database count\"\n"
+      },
+      {
+        "id": "t5",
+        "name": "app.py no longer uses the REGISTRATIONS list",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from data import REGISTRATIONS\napp.test_client().post(\"/events/1/register\", data={\"name\": \"Kiran\", \"email\": \"kiran@college.edu\"})\nassert REGISTRATIONS == [], \"Save to the database with add_registration, not to the list\"\n",
+        "visible": false
+      }
+    ],
+    "hints": [
+      "`fetchone()[0]` is the number that `COUNT(*)` gives.",
+      "Without `db.commit()` the row disappears when the connection closes.",
+      "`return row is not None` turns \"found a row\" into True or False."
+    ]
+  }
+]

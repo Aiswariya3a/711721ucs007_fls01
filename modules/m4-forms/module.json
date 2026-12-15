@@ -1,0 +1,98 @@
+{
+  "id": "m4-forms",
+  "title": "Forms and user input",
+  "description": "Read what visitors type: query strings, search, POST forms, redirect after POST, and checking input before saving it. The project gets search, registration and helpful errors.",
+  "order": 4,
+  "estimated_minutes": 75,
+  "xp_reward": 150,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Read values from the query string with request.args",
+    "Build a search form that sends GET requests",
+    "Accept POST forms with request.form and methods=",
+    "Redirect after a successful POST",
+    "Check input, answer 400 and show the error on the form",
+    "Use the test client to send requests from Python"
+  ],
+  "skills": [
+    "forms",
+    "validation",
+    "testing"
+  ],
+  "prerequisites": [
+    "m3-templates"
+  ],
+  "levels": [
+    {
+      "activity": "m4-greet-args",
+      "learn": "learn/01-query-string.md",
+      "story": {
+        "title": "Visitors start typing",
+        "scenario": "Four events fit on one page. Next term there will be twenty, and students want to find the one they need.",
+        "task": "First learn how a URL carries extra details: the query string."
+      }
+    },
+    {
+      "activity": "m4-step7-search",
+      "learn": "learn/02-search-form.md",
+      "story": {
+        "title": "Find my event",
+        "scenario": "\"Is there anything on Git?\" Ms. Priya gets this question every day.",
+        "task": "Add a search box to the events page."
+      }
+    },
+    {
+      "activity": "m4-fill-form",
+      "learn": "learn/03-post-forms.md"
+    },
+    {
+      "activity": "m4-predict-methods",
+      "learn": "learn/04-methods-and-test-client.md"
+    },
+    {
+      "activity": "m4-feedback-form",
+      "learn": "learn/05-request-form.md"
+    },
+    {
+      "activity": "m4-order-prg",
+      "learn": "learn/06-post-redirect-get.md"
+    },
+    {
+      "activity": "m4-step8-register",
+      "learn": "learn/07-registration-page.md",
+      "story": {
+        "title": "Sign me up",
+        "scenario": "No more paper at the office door: students register on the event page itself.",
+        "context": "This is the first time your app changes data, so it's the first POST.",
+        "task": "Add a registration form, save each registration, and redirect back."
+      }
+    },
+    {
+      "activity": "m4-likes-redirect"
+    },
+    {
+      "activity": "m4-fix-seats",
+      "learn": "learn/08-never-trust-input.md"
+    },
+    {
+      "activity": "m4-step9-validate",
+      "learn": "learn/09-errors-on-the-form.md",
+      "story": {
+        "title": "Junk in the list",
+        "scenario": "Ms. Priya looked at the registrations: two empty names, an email that says \"asdf\", and 3 people for a demo with 2 seats.",
+        "task": "Check every registration before saving it, and tell the visitor what to fix."
+      }
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m4-step7-search",
+      "m4-step8-register",
+      "m4-step9-validate"
+    ]
+  }
+}

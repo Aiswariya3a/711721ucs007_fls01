@@ -1,0 +1,368 @@
+[
+  {
+    "id": "m1-who-asks",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Who sends the request?",
+    "prompt": "You type `kgpractica.edu/events` into a browser. Which sentence is right?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The browser sends a request; the server sends back a response.",
+        "explanation": "Right: the browser always starts."
+      },
+      {
+        "id": "b",
+        "text": "The server sends a request; the browser sends back the page.",
+        "explanation": "No: servers wait to be asked."
+      },
+      {
+        "id": "c",
+        "text": "The browser builds the page itself, without asking anyone.",
+        "explanation": "Only if the page was saved before; normally it asks the server."
+      },
+      {
+        "id": "d",
+        "text": "The server sends every page to every browser all the time."
+      }
+    ],
+    "correct_option": "a",
+    "hints": [
+      "Which side waits, and which side starts?"
+    ]
+  },
+  {
+    "id": "m1-url-parts",
+    "type": "matching",
+    "version": 1,
+    "title": "Parts of a URL",
+    "prompt": "Match each part of `http://127.0.0.1:5000/events?q=python` to what it is.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`http://`"
+      },
+      {
+        "id": "l2",
+        "text": "`127.0.0.1`"
+      },
+      {
+        "id": "l3",
+        "text": "`5000`"
+      },
+      {
+        "id": "l4",
+        "text": "`/events`"
+      },
+      {
+        "id": "l5",
+        "text": "`?q=python`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "the port"
+      },
+      {
+        "id": "r5",
+        "text": "the query"
+      },
+      {
+        "id": "r1",
+        "text": "the scheme"
+      },
+      {
+        "id": "r4",
+        "text": "the path"
+      },
+      {
+        "id": "r2",
+        "text": "the host (this computer)"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      },
+      {
+        "left": "l5",
+        "right": "r5"
+      }
+    ],
+    "hints": [
+      "The path starts with `/` and names a page.",
+      "The query starts with `?`."
+    ]
+  },
+  {
+    "id": "m1-status-codes",
+    "type": "matching",
+    "version": 1,
+    "title": "Status codes",
+    "prompt": "Match each status code to what happened.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`200`"
+      },
+      {
+        "id": "l2",
+        "text": "`302`"
+      },
+      {
+        "id": "l3",
+        "text": "`404`"
+      },
+      {
+        "id": "l4",
+        "text": "`500`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r4",
+        "text": "The server's code crashed"
+      },
+      {
+        "id": "r2",
+        "text": "Go to another address"
+      },
+      {
+        "id": "r1",
+        "text": "The page was found and sent"
+      },
+      {
+        "id": "r3",
+        "text": "No page at this address"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ],
+    "hints": [
+      "400s mean the request was wrong; 500s mean the server failed."
+    ]
+  },
+  {
+    "id": "m1-get-or-post",
+    "type": "multi-select",
+    "version": 1,
+    "title": "GET or POST?",
+    "prompt": "Which of these send a **GET** request? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "Typing `/events` in the address bar"
+      },
+      {
+        "id": "b",
+        "text": "Clicking a link to an event"
+      },
+      {
+        "id": "c",
+        "text": "Submitting a form that registers you for an event",
+        "explanation": "That changes data, so it's a POST."
+      },
+      {
+        "id": "d",
+        "text": "The browser fetching `style.css` for a page"
+      },
+      {
+        "id": "e",
+        "text": "Submitting a login form with a password",
+        "explanation": "That sends data to be checked: a POST."
+      }
+    ],
+    "correct_options": [
+      "a",
+      "b",
+      "d"
+    ],
+    "hints": [
+      "GET means \"show me\". POST means \"take this\"."
+    ]
+  },
+  {
+    "id": "m1-html-order",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: an HTML page",
+    "prompt": "Put the lines in order to make a valid page with the heading **Campus Events**.",
+    "items": [
+      {
+        "id": "i6",
+        "text": "<body>"
+      },
+      {
+        "id": "i2",
+        "text": "<html>"
+      },
+      {
+        "id": "i4",
+        "text": "  <title>Campus Events</title>"
+      },
+      {
+        "id": "i1",
+        "text": "<!doctype html>"
+      },
+      {
+        "id": "i8",
+        "text": "</body>"
+      },
+      {
+        "id": "i3",
+        "text": "<head>"
+      },
+      {
+        "id": "i9",
+        "text": "</html>"
+      },
+      {
+        "id": "i7",
+        "text": "  <h1>Campus Events</h1>"
+      },
+      {
+        "id": "i5",
+        "text": "</head>"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7",
+      "i8",
+      "i9"
+    ],
+    "hints": [
+      "`<head>` comes before `<body>`, and both sit inside `<html>`.",
+      "Every tag that opens must close, in reverse order."
+    ]
+  },
+  {
+    "id": "m1-predict-dict-call",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a function in a dictionary",
+    "prompt": "What does this program print?",
+    "language": "python",
+    "code": "def home():\n    return \"Home page\"\n\ndef about():\n    return \"About us\"\n\nroutes = {\"/\": home, \"/about\": about}\nprint(routes[\"/about\"]())\n",
+    "expected_output": "About us",
+    "hints": [
+      "`routes[\"/about\"]` is the function `about`; the `()` after it calls it."
+    ]
+  },
+  {
+    "id": "m1-predict-decorator",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a tiny router",
+    "prompt": "This is how `@app.route` works inside. What does the program print?",
+    "language": "python",
+    "code": "routes = {}\n\ndef route(path):\n    def register(view):\n        routes[path] = view\n        return view\n    return register\n\n@route(\"/\")\ndef home():\n    return \"Welcome\"\n\n@route(\"/events\")\ndef events():\n    return \"3 events\"\n\nprint(len(routes))\nprint(routes[\"/events\"]())\n",
+    "expected_output": "2\n3 events",
+    "hints": [
+      "Each `@route(...)` line adds one key to `routes`.",
+      "The last line looks up `/events` and calls that function."
+    ]
+  },
+  {
+    "id": "m1-step1-hello",
+    "type": "project-step",
+    "version": 1,
+    "title": "Step 1: Hello, Campus Events",
+    "prompt": "Add a route for `/` to `app.py`. Its view returns the text `Welcome to Campus Events`. Then press **Run** and open **Preview** at `/`.",
+    "learn": "A **route** connects a path to a function:\n\n```python\n@app.route(\"/\")\ndef home():\n    return \"Welcome to Campus Events\"\n```\n\nPut it between `app = Flask(__name__)` and the `if __name__ == \"__main__\":` line.\n",
+    "project": "campus-events",
+    "step": 1,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "GET / answers 200",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "r = app.test_client().get(\"/\")\nassert r.status_code == 200, f\"GET / gave {r.status_code}. Is there a route for \\\"/\\\"?\"\n"
+      },
+      {
+        "id": "t2",
+        "name": "The home page says Welcome to Campus Events",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "text = app.test_client().get(\"/\").get_data(as_text=True)\nassert \"Welcome to Campus Events\" in text, \"The page at / should say: Welcome to Campus Events\"\n"
+      }
+    ],
+    "files": {
+      "app.py": "from flask import Flask\n\napp = Flask(__name__)\n\n\n# Step 1: add a route for \"/\" that returns \"Welcome to Campus Events\".\n\n\nif __name__ == \"__main__\":\n    app.run(debug=True)\n"
+    },
+    "hints": [
+      "The decorator goes on the line just above `def home():`.",
+      "The text must match exactly, including capital letters."
+    ]
+  },
+  {
+    "id": "m1-app-run",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What app.run does",
+    "prompt": "On your own laptop you run `python app.py`, and it prints `Running on http://127.0.0.1:5000`. What should you do to see the home page?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Open `http://127.0.0.1:5000/` in a browser while the program keeps running.",
+        "explanation": "Right: the server waits for requests until you stop it."
+      },
+      {
+        "id": "b",
+        "text": "Wait for the program to finish, then open the address.",
+        "explanation": "When the program finishes, the server stops too."
+      },
+      {
+        "id": "c",
+        "text": "Double-click `app.py` in the folder."
+      },
+      {
+        "id": "d",
+        "text": "Upload `app.py` to GitHub first.",
+        "explanation": "No: everything runs on your own laptop."
+      }
+    ],
+    "correct_option": "a",
+    "hints": [
+      "A server is a program that keeps running and waits."
+    ]
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "id": "m6-real-app",
+  "title": "Grow it into a real app",
+  "description": "The parts every production app has: a JSON API in a blueprint, sessions and a login, a decorator that protects pages, friendly error pages, automated tests and a checklist for going live. The project is finished with a home-page dashboard.",
+  "order": 6,
+  "estimated_minutes": 90,
+  "xp_reward": 200,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Split an app into blueprints",
+    "Serve a JSON API that other programs can use",
+    "Explain cookies and sessions, and keep a visitor logged in",
+    "Write a decorator that protects pages",
+    "Replace Flask's error pages with your own",
+    "Write unittest tests that catch real bugs in a Flask app",
+    "Explain the app factory, configuration and what changes before going live"
+  ],
+  "skills": [
+    "api",
+    "auth",
+    "testing"
+  ],
+  "prerequisites": [
+    "m5-database"
+  ],
+  "levels": [
+    {
+      "activity": "m6-blueprint",
+      "learn": "learn/01-blueprints.md",
+      "story": {
+        "title": "Other programs want the data",
+        "scenario": "The college is putting a screen in the lobby that shows upcoming events. Its software can't read web pages; it wants data.",
+        "task": "Learn how to keep a separate part of the app in a blueprint."
+      }
+    },
+    {
+      "activity": "m6-step12-api",
+      "learn": "learn/02-json-api.md",
+      "story": {
+        "title": "An API for the lobby screen",
+        "scenario": "The lobby screen's developer asks for one address with every event as JSON, and one per event.",
+        "task": "Build the API in its own blueprint."
+      }
+    },
+    {
+      "activity": "m6-predict-session",
+      "learn": "learn/03-sessions.md"
+    },
+    {
+      "activity": "m6-order-decorator",
+      "learn": "learn/04-login-required.md"
+    },
+    {
+      "activity": "m6-step13-admin",
+      "learn": "learn/05-trainer-page.md",
+      "story": {
+        "title": "Who signed up?",
+        "scenario": "Ms. Priya needs the list of registrations before each event, but students mustn't see each other's emails.",
+        "context": "Passwords in code are fine while you learn. Going live, they come from the server's settings: you'll see how at the end of this milestone.",
+        "task": "Add a trainer page that only opens with the trainer's password."
+      }
+    },
+    {
+      "activity": "m6-error-handler",
+      "learn": "learn/06-error-pages.md"
+    },
+    {
+      "activity": "m6-step14-errors",
+      "learn": "learn/07-friendly-404.md",
+      "story": {
+        "title": "Lost visitors",
+        "scenario": "Someone shared an old link, `/event/2`. Visitors land on a bare \"Not Found\" page with no way back.",
+        "task": "Give the site its own 404 page with the navigation bar."
+      }
+    },
+    {
+      "activity": "m6-tdd-seats",
+      "learn": "learn/08-testing.md",
+      "story": {
+        "title": "Will it break?",
+        "scenario": "Every change risks breaking a page that used to work. Professional teams write tests that check the app for them, every time.",
+        "task": "Write tests for a seats API that catch three real bugs, then write the API."
+      }
+    },
+    {
+      "activity": "m6-app-factory",
+      "learn": "learn/09-app-factory.md"
+    },
+    {
+      "activity": "m6-step15-dashboard",
+      "learn": "learn/10-finished-app.md",
+      "story": {
+        "title": "Launch day",
+        "scenario": "Ms. Priya will show Campus Events at the department meeting. The home page should show at a glance how it's going.",
+        "task": "Add the numbers and the next three events to the home page, and a Trainer link."
+      }
+    },
+    {
+      "activity": "m6-going-live",
+      "learn": "learn/11-going-live.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m6-step12-api",
+      "m6-step13-admin",
+      "m6-step14-errors",
+      "m6-step15-dashboard"
+    ]
+  }
+}
