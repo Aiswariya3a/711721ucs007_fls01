@@ -1,0 +1,171 @@
+{
+  "description": "A converter checks the type: /events/3 fits <int:event_id>, /events/abc does not.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "flask",
+      "label": "Flask (URL map)",
+      "icon": "load-balancer",
+      "x": 45,
+      "y": 55,
+      "detail": "Flask's table of paths and the functions that answer them. @app.route adds to it."
+    },
+    {
+      "id": "view",
+      "label": "event_detail()",
+      "icon": "terminal",
+      "x": 100,
+      "y": 55,
+      "detail": "The view for one event. It receives event_id as a number."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "flask",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "flask",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "call",
+      "from": "flask",
+      "to": "view",
+      "label": "calls"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "number",
+      "label": "/events/3",
+      "steps": [
+        {
+          "caption": "The browser asks for /events/3.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/3"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "items": [
+                "/events/<int:event_id>"
+              ]
+            }
+          }
+        },
+        {
+          "caption": "3 is a whole number, so it fits <int:event_id>.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "ok",
+              "note": "3 fits int ✓"
+            }
+          }
+        },
+        {
+          "caption": "Flask calls the view with event_id = 3: the number 3, not the text \"3\".",
+          "flows": [
+            {
+              "link": "call",
+              "label": "event_id=3"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "busy",
+              "note": "event_id = 3"
+            }
+          }
+        },
+        {
+          "caption": "The view returns the event's page.",
+          "flows": [
+            {
+              "link": "call",
+              "label": "the page",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "The page goes back with 200 OK.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 OK",
+              "tone": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "label": "/events/abc",
+      "steps": [
+        {
+          "caption": "The browser asks for /events/abc.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/abc"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "items": [
+                "/events/<int:event_id>"
+              ]
+            }
+          }
+        },
+        {
+          "caption": "abc is not a whole number, so the rule doesn't match.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "warning",
+              "note": "abc is not an int"
+            }
+          }
+        },
+        {
+          "caption": "Flask answers 404 without running your view.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "404 Not Found",
+              "tone": "warning"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

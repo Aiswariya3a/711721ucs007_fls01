@@ -14,15 +14,8 @@ The last step adds this dashboard. Then Campus Events is complete:
 | `templates/` | Seven pages that share `base.html` |
 | `static/style.css` | The look |
 
-```mermaid
-flowchart LR
-    B["Browser"] --> A["app.py"]
-    P["Lobby screen"] --> API["api.py"]
-    A --> D["db.py"]
-    API --> D
-    D --> F["campus.db"]
-    A --> T["templates + static"]
-```
+:::interactive{type="scene" id="whole-app"}
+:::
 
 Browsers reach the pages in `app.py`, and other programs reach `api.py`. Both read and
 write the database through `db.py`, and `app.py` builds its pages from the templates.

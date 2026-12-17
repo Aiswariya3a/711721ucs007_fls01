@@ -1,0 +1,201 @@
+{
+  "description": "A search form sends GET: the input's name and value go into the URL.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 10,
+      "y": 60,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "flask",
+      "label": "events()",
+      "icon": "terminal",
+      "x": 50,
+      "y": 60,
+      "detail": "The view reads the search text from request.args."
+    },
+    {
+      "id": "events",
+      "label": "EVENTS",
+      "icon": "memory",
+      "x": 50,
+      "y": 0,
+      "detail": "Every event."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "flask",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "flask",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "look",
+      "from": "flask",
+      "to": "events",
+      "label": "filter"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "work",
+      "label": "Search for \"work\"",
+      "steps": [
+        {
+          "caption": "You type work in the search box and press Search.",
+          "focus": [
+            "browser"
+          ],
+          "nodes": {
+            "browser": {
+              "note": "q: work"
+            }
+          },
+          "metrics": {
+            "Matches": "0"
+          }
+        },
+        {
+          "caption": "The form uses GET, so the browser loads /events?q=work.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events?q=work"
+            }
+          ]
+        },
+        {
+          "caption": "Flask reads request.args[\"q\"] and gets \"work\".",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "busy",
+              "note": "q = \"work\""
+            }
+          }
+        },
+        {
+          "caption": "It keeps only the events whose title contains \"work\".",
+          "flows": [
+            {
+              "link": "look",
+              "label": "contains work?"
+            }
+          ],
+          "nodes": {
+            "events": {
+              "note": "1 match"
+            }
+          },
+          "metrics": {
+            "Matches": "1"
+          }
+        },
+        {
+          "caption": "The page comes back with one card. You can bookmark this address.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: 1 event",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "",
+              "items": [
+                "Web Design Workshop"
+              ],
+              "status": "ok"
+            },
+            "flask": {
+              "status": "idle"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "label": "Empty search",
+      "steps": [
+        {
+          "caption": "The box is empty when you press Search.",
+          "focus": [
+            "browser"
+          ],
+          "nodes": {
+            "browser": {
+              "note": "q: (empty)"
+            }
+          },
+          "metrics": {
+            "Matches": "0"
+          }
+        },
+        {
+          "caption": "The browser loads /events with an empty q.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events?q="
+            }
+          ]
+        },
+        {
+          "caption": "q is empty, so every title matches.",
+          "flows": [
+            {
+              "link": "look",
+              "label": "all"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "note": "q = \"\""
+            }
+          },
+          "metrics": {
+            "Matches": "4"
+          }
+        },
+        {
+          "caption": "All four events come back.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: 4 events",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "",
+              "status": "ok",
+              "items": [
+                "Buildathon",
+                "Workshop",
+                "FDP",
+                "Robotics"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

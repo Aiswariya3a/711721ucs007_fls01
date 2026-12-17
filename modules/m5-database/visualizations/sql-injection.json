@@ -1,0 +1,190 @@
+{
+  "description": "Why visitors' text must go in with ? placeholders, never with an f-string.",
+  "nodes": [
+    {
+      "id": "visitor",
+      "label": "Visitor",
+      "icon": "person",
+      "x": 0,
+      "y": 55,
+      "detail": "Anyone who can type in your search box."
+    },
+    {
+      "id": "app",
+      "label": "search view",
+      "icon": "terminal",
+      "x": 42,
+      "y": 55,
+      "detail": "Builds the SQL and runs it."
+    },
+    {
+      "id": "db",
+      "label": "campus.db",
+      "icon": "database",
+      "x": 84,
+      "y": 55,
+      "detail": "The SQLite database: one file on the disk that keeps the app's data. The chips are its events."
+    }
+  ],
+  "links": [
+    {
+      "id": "typed",
+      "from": "visitor",
+      "to": "app",
+      "label": "types"
+    },
+    {
+      "id": "sql",
+      "from": "app",
+      "to": "db",
+      "label": "SQL"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "fstring",
+      "label": "With an f-string (unsafe)",
+      "steps": [
+        {
+          "caption": "A visitor types x' OR '1'='1 into the search box.",
+          "flows": [
+            {
+              "link": "typed",
+              "label": "x' OR '1'='1"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "items": [
+                "Buildathon",
+                "Workshop",
+                "FDP",
+                "Robotics"
+              ]
+            }
+          },
+          "metrics": {
+            "Rows returned": "0"
+          }
+        },
+        {
+          "caption": "An f-string pastes the text into the SQL. Its quote ends the text early.",
+          "focus": [
+            "app"
+          ],
+          "nodes": {
+            "app": {
+              "status": "warning",
+              "note": "title = 'x' OR '1'='1'"
+            }
+          }
+        },
+        {
+          "caption": "So the query asks for: title is x, OR 1 equals 1. That is always true.",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "…OR '1'='1'",
+              "tone": "warning"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "warning",
+              "note": "1=1 is always true"
+            }
+          }
+        },
+        {
+          "caption": "Every row matches. The visitor sees rows nobody meant to show.",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "every row",
+              "reverse": true,
+              "tone": "danger"
+            }
+          ],
+          "nodes": {
+            "app": {
+              "status": "error"
+            }
+          },
+          "metrics": {
+            "Rows returned": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "placeholder",
+      "label": "With a ? placeholder (safe)",
+      "steps": [
+        {
+          "caption": "A visitor types x' OR '1'='1 into the search box.",
+          "flows": [
+            {
+              "link": "typed",
+              "label": "x' OR '1'='1"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "items": [
+                "Buildathon",
+                "Workshop",
+                "FDP",
+                "Robotics"
+              ]
+            }
+          },
+          "metrics": {
+            "Rows returned": "0"
+          }
+        },
+        {
+          "caption": "With ?, the SQL and the value stay apart: the SQL is title = ?.",
+          "focus": [
+            "app"
+          ],
+          "nodes": {
+            "app": {
+              "status": "ok",
+              "note": "title = ?"
+            }
+          }
+        },
+        {
+          "caption": "The database gets the value as plain text, quotes and all.",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "SQL + value"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "note": "title is that exact text"
+            }
+          }
+        },
+        {
+          "caption": "No event has that title, so nothing matches. The attack fails.",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "0 rows",
+              "reverse": true,
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

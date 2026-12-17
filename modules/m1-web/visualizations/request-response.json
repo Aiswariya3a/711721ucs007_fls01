@@ -1,0 +1,235 @@
+{
+  "description": "A browser asks, a server answers: one request, one response.",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "icon": "person",
+      "x": 0,
+      "y": 55,
+      "detail": "You type an address or click a link."
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 42,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "server",
+      "label": "Flask app",
+      "icon": "server",
+      "x": 100,
+      "y": 55,
+      "detail": "Your Python program. It waits for requests and answers each one."
+    }
+  ],
+  "links": [
+    {
+      "id": "type",
+      "from": "you",
+      "to": "browser",
+      "label": "types an address"
+    },
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "server",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "server",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "one",
+      "label": "One page",
+      "steps": [
+        {
+          "caption": "You type 127.0.0.1:5000/events and press Enter.",
+          "flows": [
+            {
+              "link": "type",
+              "label": "/events"
+            }
+          ]
+        },
+        {
+          "caption": "The browser sends a request to the server: GET /events.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "busy",
+              "note": "waiting…"
+            }
+          },
+          "metrics": {
+            "Requests": "1"
+          }
+        },
+        {
+          "caption": "The Flask app finds the code for /events and runs it.",
+          "focus": [
+            "server"
+          ],
+          "nodes": {
+            "server": {
+              "status": "busy",
+              "note": "runs events()"
+            }
+          }
+        },
+        {
+          "caption": "It sends back a response: the status 200 OK and the page.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 OK + page",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "server": {
+              "status": "idle",
+              "note": ""
+            }
+          }
+        },
+        {
+          "caption": "The browser draws the page. One request, one response.",
+          "focus": [
+            "browser",
+            "you"
+          ],
+          "nodes": {
+            "browser": {
+              "status": "ok",
+              "note": "",
+              "items": [
+                "events page"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "label": "A page with a picture and styles",
+      "steps": [
+        {
+          "caption": "The browser asks for the page.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "busy"
+            }
+          },
+          "metrics": {
+            "Requests": "1"
+          }
+        },
+        {
+          "caption": "The page arrives. It mentions a picture and a stylesheet, so the browser needs them too.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + HTML",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "items": [
+                "HTML"
+              ],
+              "note": "needs 2 more files"
+            }
+          }
+        },
+        {
+          "caption": "Second request: the picture.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /static/logo.png"
+            }
+          ],
+          "metrics": {
+            "Requests": "2"
+          }
+        },
+        {
+          "caption": "The picture arrives.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + picture",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "items": [
+                "HTML",
+                "logo.png"
+              ],
+              "note": "needs 1 more file"
+            }
+          }
+        },
+        {
+          "caption": "Third request: the stylesheet.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /static/style.css"
+            }
+          ],
+          "metrics": {
+            "Requests": "3"
+          }
+        },
+        {
+          "caption": "Three requests for one page: the page, the picture and the styles.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + styles",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "items": [
+                "HTML",
+                "logo.png",
+                "style.css"
+              ],
+              "note": "",
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

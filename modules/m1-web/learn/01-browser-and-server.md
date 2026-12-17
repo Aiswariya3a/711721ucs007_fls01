@@ -3,13 +3,8 @@
 When you open a website, your browser sends a **request** to another computer, the
 **server**. The server runs some code and sends back a **response**: usually a web page.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant S as Server (your Flask app)
-    B->>S: Request: GET /events
-    S-->>B: Response: 200 OK + the events page
-```
+:::interactive{type="scene" id="request-response"}
+:::
 
 The browser sends a request for the page `/events`. The server replies with the status
 `200 OK` and the page itself.

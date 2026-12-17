@@ -18,12 +18,8 @@ def about():
     return "We run events for students"
 ```
 
-```mermaid
-flowchart LR
-    R1["GET /"] --> H["home()"]
-    R2["GET /about"] --> A["about()"]
-    R3["GET /contact"] --> X["404 Not Found"]
-```
+:::interactive{type="scene" id="one-route-per-page"}
+:::
 
 Requests for `/` and `/about` each reach their own function. `/contact` has no route, so
 Flask answers 404 by itself.
@@ -64,11 +60,8 @@ A **converter** says what kind of value a part of the URL must be.
 | `<float:price>` | decimal numbers | `float` |
 | `<path:file>` | text, slashes too | `str` |
 
-```mermaid
-flowchart LR
-    A["/events/3"] -- "fits int" --> V["event_id = 3"]
-    B["/events/abc"] -- "not a number" --> N["404 Not Found"]
-```
+:::interactive{type="scene" id="converters"}
+:::
 
 With `<int:event_id>`, `/events/3` calls the view with the number 3, but `/events/abc`
 doesn't fit and gets 404 without your code running.
@@ -154,12 +147,8 @@ def event_detail(event_id):
     abort(404)
 ```
 
-```mermaid
-flowchart TD
-    S["/events/7"] --> L{"any event with id 7?"}
-    L -- yes --> P["200 + its page"]
-    L -- "no, loop ends" --> A["abort(404)"]
-```
+:::interactive{type="scene" id="abort-404"}
+:::
 
 The loop returns as soon as it finds the event. If the loop finishes without finding
 one, the line after it runs: `abort(404)`.

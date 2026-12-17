@@ -9,11 +9,8 @@ A **converter** says what kind of value a part of the URL must be.
 | `<float:price>` | decimal numbers | `float` |
 | `<path:file>` | text, slashes too | `str` |
 
-```mermaid
-flowchart LR
-    A["/events/3"] -- "fits int" --> V["event_id = 3"]
-    B["/events/abc"] -- "not a number" --> N["404 Not Found"]
-```
+:::interactive{type="scene" id="converters"}
+:::
 
 With `<int:event_id>`, `/events/3` calls the view with the number 3, but `/events/abc`
 doesn't fit and gets 404 without your code running.

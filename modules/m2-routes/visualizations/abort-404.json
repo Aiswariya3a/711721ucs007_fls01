@@ -1,0 +1,208 @@
+{
+  "description": "The loop returns as soon as it finds the event; if it never does, abort(404) runs.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "view",
+      "label": "event_detail()",
+      "icon": "terminal",
+      "x": 42,
+      "y": 55,
+      "detail": "Loops over EVENTS looking for the id in the URL."
+    },
+    {
+      "id": "events",
+      "label": "EVENTS",
+      "icon": "memory",
+      "x": 82,
+      "y": 55,
+      "detail": "The list of events, each with an id."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "view",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "view",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "look",
+      "from": "view",
+      "to": "events",
+      "label": "for event in EVENTS"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "found",
+      "label": "/events/2 (exists)",
+      "steps": [
+        {
+          "caption": "The browser asks for /events/2.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/2"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "busy",
+              "note": "event_id = 2"
+            },
+            "events": {
+              "items": [
+                "id 1",
+                "id 2",
+                "id 3",
+                "id 4"
+              ]
+            }
+          },
+          "metrics": {
+            "Events checked": "0"
+          }
+        },
+        {
+          "caption": "The loop checks the first event: id 1 is not 2.",
+          "flows": [
+            {
+              "link": "look",
+              "label": "id 1?"
+            }
+          ],
+          "nodes": {
+            "events": {
+              "note": "id 1: no"
+            }
+          },
+          "metrics": {
+            "Events checked": "1"
+          }
+        },
+        {
+          "caption": "Next, id 2 matches.",
+          "flows": [
+            {
+              "link": "look",
+              "label": "id 2?"
+            }
+          ],
+          "nodes": {
+            "events": {
+              "note": "id 2: yes ✓",
+              "status": "ok"
+            }
+          },
+          "metrics": {
+            "Events checked": "2"
+          }
+        },
+        {
+          "caption": "The view returns right away. Events 3 and 4 are never checked.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: Web Design Workshop",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "ok",
+              "note": "returned early"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "label": "/events/7 (missing)",
+      "steps": [
+        {
+          "caption": "The browser asks for /events/7.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/7"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "busy",
+              "note": "event_id = 7"
+            },
+            "events": {
+              "items": [
+                "id 1",
+                "id 2",
+                "id 3",
+                "id 4"
+              ]
+            }
+          },
+          "metrics": {
+            "Events checked": "0"
+          }
+        },
+        {
+          "caption": "The loop checks ids 1, 2, 3 and 4. None of them is 7.",
+          "flows": [
+            {
+              "link": "look",
+              "label": "id 1…4?"
+            }
+          ],
+          "nodes": {
+            "events": {
+              "note": "no match",
+              "status": "warning"
+            }
+          },
+          "metrics": {
+            "Events checked": "4"
+          }
+        },
+        {
+          "caption": "The loop ends, so the line after it runs: abort(404).",
+          "focus": [
+            "view"
+          ],
+          "nodes": {
+            "view": {
+              "status": "warning",
+              "note": "abort(404)"
+            }
+          }
+        },
+        {
+          "caption": "Flask sends its Not Found page.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "404 Not Found",
+              "tone": "warning"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

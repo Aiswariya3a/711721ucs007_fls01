@@ -14,13 +14,8 @@ the page your app makes, the way a browser would.
 When you open a website, your browser sends a **request** to another computer, the
 **server**. The server runs some code and sends back a **response**: usually a web page.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant S as Server (your Flask app)
-    B->>S: Request: GET /events
-    S-->>B: Response: 200 OK + the events page
-```
+:::interactive{type="scene" id="request-response"}
+:::
 
 The browser sends a request for the page `/events`. The server replies with the status
 `200 OK` and the page itself.
@@ -60,17 +55,11 @@ Every response starts with a three-digit **status code** that says how it went.
 | `404 Not Found` | No page at this address | You mistype a URL |
 | `500 Internal Server Error` | The server's code crashed | Your Python has a bug |
 
-```mermaid
-flowchart LR
-    R[Request] --> Q{Is there a route for this path?}
-    Q -- no --> N[404]
-    Q -- yes --> C{Did the code finish?}
-    C -- crashed --> E[500]
-    C -- yes --> O[200]
-```
+:::interactive{type="scene" id="status-codes"}
+:::
 
-The flowchart shows how a server picks the code: no matching route gives 404, a crash
-gives 500, and a finished page gives 200.
+Switch between the three examples to see how a server picks the code: no matching route
+gives 404, a crash gives 500, and a finished page gives 200.
 
 Codes in the 200s mean success, 300s mean "look elsewhere", 400s mean the request was
 wrong, and 500s mean the server failed.
@@ -83,15 +72,8 @@ Each request also has a **method**, a verb that says what the browser wants.
 - **POST**: "take this". Submitting a form that changes something, such as registering
   for an event.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant S as Server
-    B->>S: GET /events/1
-    S-->>B: the event page with a form
-    B->>S: POST /events/1/register (name=Asha)
-    S-->>B: 302: go back to /events/1
-```
+:::interactive{type="scene" id="get-and-post"}
+:::
 
 The browser first GETs the event page, then POSTs the form with Asha's name. The server
 saves it and answers with a 302 that sends the browser back to the event page.

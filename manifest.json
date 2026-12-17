@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "content_id": "flask-from-zero",
-  "content_version": "1.0.0",
-  "minimum_app_version": "0.3.1",
+  "content_version": "1.1.0",
+  "minimum_app_version": "0.4.0",
   "required_features": [
     "activity:code-editor@1",
     "activity:debugging@1",
@@ -18,6 +18,7 @@
     "viz:dsa@1",
     "viz:mermaid@1",
     "viz:python-trace@1",
+    "viz:scene@1",
     "viz:sql-steps@1",
     "runtime:python-packages@1",
     "runtime:python@1",

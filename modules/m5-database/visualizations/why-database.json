@@ -1,0 +1,174 @@
+{
+  "description": "A Python list forgets everything when the app restarts; a database file keeps it.",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "Flask app",
+      "icon": "server",
+      "x": 0,
+      "y": 50,
+      "detail": "Your Python program. It waits for requests and answers each one."
+    },
+    {
+      "id": "mem",
+      "label": "Python list (memory)",
+      "icon": "memory",
+      "x": 75,
+      "y": 0,
+      "detail": "Lives in the running program's memory. Gone when the program stops."
+    },
+    {
+      "id": "db",
+      "label": "campus.db (file)",
+      "icon": "database",
+      "x": 75,
+      "y": 100,
+      "detail": "The SQLite database: one file on the disk that keeps the app's data."
+    }
+  ],
+  "links": [
+    {
+      "id": "keep",
+      "from": "app",
+      "to": "mem",
+      "label": "append"
+    },
+    {
+      "id": "save",
+      "from": "app",
+      "to": "db",
+      "label": "INSERT"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "list",
+      "label": "Keep them in a list",
+      "steps": [
+        {
+          "caption": "Three people register. The app keeps them in a Python list, in memory.",
+          "flows": [
+            {
+              "link": "keep",
+              "label": "3 registrations"
+            }
+          ],
+          "nodes": {
+            "mem": {
+              "items": [
+                "Asha",
+                "Ravi",
+                "Meena"
+              ]
+            }
+          },
+          "metrics": {
+            "Registrations": "3"
+          }
+        },
+        {
+          "caption": "The app stops: you restart it, or the laptop goes to sleep.",
+          "focus": [
+            "app",
+            "mem"
+          ],
+          "nodes": {
+            "app": {
+              "status": "offline",
+              "note": "stopped"
+            },
+            "mem": {
+              "status": "offline",
+              "items": [],
+              "note": "memory cleared"
+            }
+          }
+        },
+        {
+          "caption": "It starts again with an empty list. Every registration is gone.",
+          "focus": [
+            "app",
+            "mem"
+          ],
+          "nodes": {
+            "app": {
+              "status": "idle",
+              "note": ""
+            },
+            "mem": {
+              "status": "warning",
+              "note": "empty"
+            }
+          },
+          "metrics": {
+            "Registrations": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "label": "Save them in a database",
+      "steps": [
+        {
+          "caption": "Three people register. The app saves them in campus.db, a file.",
+          "flows": [
+            {
+              "link": "save",
+              "label": "3 registrations"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "items": [
+                "Asha",
+                "Ravi",
+                "Meena"
+              ]
+            }
+          },
+          "metrics": {
+            "Registrations": "3"
+          }
+        },
+        {
+          "caption": "The app stops. The file stays on the disk.",
+          "focus": [
+            "app",
+            "db"
+          ],
+          "nodes": {
+            "app": {
+              "status": "offline",
+              "note": "stopped"
+            },
+            "db": {
+              "status": "ok",
+              "note": "saved in a file"
+            }
+          }
+        },
+        {
+          "caption": "When the app starts again, it reads the rows back. Nothing is lost.",
+          "flows": [
+            {
+              "link": "save",
+              "label": "3 rows",
+              "reverse": true,
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "app": {
+              "status": "idle",
+              "note": ""
+            }
+          },
+          "metrics": {
+            "Registrations": "3"
+          }
+        }
+      ]
+    }
+  ]
+}

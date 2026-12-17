@@ -1,14 +1,7 @@
 ## Why a database
 
-```mermaid
-flowchart LR
-    subgraph Before["Python list"]
-        A["app running: 3 registrations"] --> B["app restarts"] --> C["0 registrations"]
-    end
-    subgraph After["Database file"]
-        D["app running: 3 registrations"] --> E["app restarts"] --> F["still 3, read from campus.db"]
-    end
-```
+:::interactive{type="scene" id="why-database"}
+:::
 
 With a list, a restart loses every registration. With a database, the data is in a
 file, so it is still there when the app starts again.

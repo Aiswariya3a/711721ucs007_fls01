@@ -22,13 +22,7 @@ def events():
 Each `name=value` you pass becomes a variable inside the template. Here the template
 gets `events`.
 
-```mermaid
-sequenceDiagram
-    participant V as events()
-    participant J as Jinja
-    V->>J: events.html, events=EVENTS
-    J-->>V: finished HTML
-    V-->>V: return it as the response
-```
+:::interactive{type="scene" id="render-template"}
+:::
 
 The view hands Jinja the file name and the data, and returns the HTML that comes back.

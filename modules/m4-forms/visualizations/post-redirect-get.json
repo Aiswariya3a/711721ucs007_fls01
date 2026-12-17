@@ -1,0 +1,269 @@
+{
+  "description": "Why a successful POST answers with a redirect: so refresh doesn't register twice.",
+  "nodes": [
+    {
+      "id": "asha",
+      "label": "Asha",
+      "icon": "person",
+      "x": 0,
+      "y": 55,
+      "detail": "A student registering for an event."
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 33,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "flask",
+      "label": "Flask app",
+      "icon": "server",
+      "x": 66,
+      "y": 55,
+      "detail": "Your Python program. It waits for requests and answers each one."
+    },
+    {
+      "id": "regs",
+      "label": "REGISTRATIONS",
+      "icon": "memory",
+      "x": 100,
+      "y": 55,
+      "detail": "The saved registrations."
+    }
+  ],
+  "links": [
+    {
+      "id": "type",
+      "from": "asha",
+      "to": "browser",
+      "label": "presses"
+    },
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "flask",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "flask",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "save",
+      "from": "flask",
+      "to": "regs",
+      "label": "append"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "prg",
+      "label": "With a redirect",
+      "steps": [
+        {
+          "caption": "Asha presses Register. The browser POSTs the form.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST …/register"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "last: POST"
+            }
+          },
+          "metrics": {
+            "Registered": "0"
+          }
+        },
+        {
+          "caption": "Flask saves the registration.",
+          "flows": [
+            {
+              "link": "save",
+              "label": "Asha"
+            }
+          ],
+          "nodes": {
+            "regs": {
+              "items": [
+                "Asha"
+              ]
+            }
+          },
+          "metrics": {
+            "Registered": "1"
+          }
+        },
+        {
+          "caption": "Flask answers 302: go to /events/1.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "302 → /events/1"
+            }
+          ]
+        },
+        {
+          "caption": "The browser follows with a GET. Its last request is now that GET.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/1"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "last: GET"
+            }
+          }
+        },
+        {
+          "caption": "The event page arrives.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: 1 registered",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "Asha presses Refresh. The browser repeats its last request: the GET.",
+          "flows": [
+            {
+              "link": "type",
+              "label": "Refresh"
+            }
+          ]
+        },
+        {
+          "caption": "Only the page reloads. Nothing is saved twice.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/1"
+            }
+          ],
+          "nodes": {
+            "regs": {
+              "status": "ok",
+              "note": "still 1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-redirect",
+      "label": "Without a redirect",
+      "steps": [
+        {
+          "caption": "Asha presses Register. The browser POSTs the form.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST …/register"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "last: POST"
+            }
+          },
+          "metrics": {
+            "Registered": "0"
+          }
+        },
+        {
+          "caption": "Flask saves the registration.",
+          "flows": [
+            {
+              "link": "save",
+              "label": "Asha"
+            }
+          ],
+          "nodes": {
+            "regs": {
+              "items": [
+                "Asha"
+              ]
+            }
+          },
+          "metrics": {
+            "Registered": "1"
+          }
+        },
+        {
+          "caption": "Flask answers with a page straight away. The browser's last request is still the POST.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + page"
+            }
+          ]
+        },
+        {
+          "caption": "Asha presses Refresh. The browser repeats its last request: the POST.",
+          "flows": [
+            {
+              "link": "type",
+              "label": "Refresh"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "warning"
+            }
+          }
+        },
+        {
+          "caption": "The form is sent again.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST …/register",
+              "tone": "warning"
+            }
+          ]
+        },
+        {
+          "caption": "Flask saves it again: Asha is registered twice.",
+          "flows": [
+            {
+              "link": "save",
+              "label": "Asha",
+              "tone": "warning"
+            }
+          ],
+          "nodes": {
+            "regs": {
+              "items": [
+                "Asha",
+                "Asha"
+              ],
+              "status": "warning",
+              "note": "registered twice!"
+            }
+          },
+          "metrics": {
+            "Registered": "2"
+          }
+        }
+      ]
+    }
+  ]
+}

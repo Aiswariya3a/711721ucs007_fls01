@@ -4,7 +4,7 @@
   "description": "Build a real web app in Python, step by step: routes, templates, forms, a database, a JSON API and a login. You build Campus Events, a site where students find and register for college events.",
   "subject": "Computer Science",
   "language": "en",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "project",
   "outcome": "Build, run and explain your own Campus Events web app in Flask: it lists events from a database, lets students search and register through validated forms, serves a JSON API, and has a trainer page behind a login.",
   "skills": [

@@ -14,12 +14,8 @@ def login_required(view):
     return wrapped
 ```
 
-```mermaid
-flowchart LR
-    R["GET /admin"] --> W["wrapped()"]
-    W -- "not logged in" --> L["redirect to /login"]
-    W -- "logged in" --> V["admin(): the real page"]
-```
+:::interactive{type="scene" id="login-required"}
+:::
 
 The request reaches `wrapped` first. It sends visitors who aren't logged in to the login
 page, and lets everyone else through to the real view.

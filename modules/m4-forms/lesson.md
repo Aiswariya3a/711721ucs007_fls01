@@ -40,14 +40,8 @@ A `<form>` with `method="get"` turns its inputs into a query string.
 </form>
 ```
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Flask
-    Note over B: types "work", presses Search
-    B->>F: GET /events?q=work
-    F-->>B: only the events matching "work"
-```
+:::interactive{type="scene" id="search-get"}
+:::
 
 The input's `name` becomes the key in the URL. Searching for "work" makes the browser
 load `/events?q=work`, which you can bookmark and share.
@@ -140,16 +134,8 @@ anything else gets a thank-you.
 If a POST answers with a page, pressing refresh repeats the POST, and the visitor
 registers twice. So after a successful POST, **redirect**:
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Flask
-    B->>F: POST /events/1/register
-    Note over F: saves the registration
-    F-->>B: 302, Location: /events/1
-    B->>F: GET /events/1
-    F-->>B: the event page, "1 registered"
-```
+:::interactive{type="scene" id="post-redirect-get"}
+:::
 
 The server saves the data, then answers 302 with a new address. The browser follows it
 with a GET, so refresh only reloads the page.

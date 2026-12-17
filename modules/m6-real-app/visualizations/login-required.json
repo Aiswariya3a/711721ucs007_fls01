@@ -1,0 +1,156 @@
+{
+  "description": "@login_required: the request reaches wrapped() first, and only logged-in visitors get through.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "wrapped",
+      "label": "wrapped()",
+      "icon": "lock",
+      "x": 45,
+      "y": 55,
+      "detail": "The function login_required returns. It checks the session first."
+    },
+    {
+      "id": "admin",
+      "label": "admin()",
+      "icon": "terminal",
+      "x": 100,
+      "y": 55,
+      "detail": "The real view: the registrations page."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "wrapped",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "wrapped",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "through",
+      "from": "wrapped",
+      "to": "admin",
+      "label": "view(...)"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "out",
+      "label": "Not logged in",
+      "steps": [
+        {
+          "caption": "A visitor asks for /admin.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /admin"
+            }
+          ]
+        },
+        {
+          "caption": "The request reaches wrapped() first. The session has no admin.",
+          "focus": [
+            "wrapped"
+          ],
+          "nodes": {
+            "wrapped": {
+              "status": "warning",
+              "note": "admin? no"
+            }
+          }
+        },
+        {
+          "caption": "wrapped() returns a redirect to the login page. admin() never runs.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "302 → /login",
+              "tone": "warning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in",
+      "label": "Logged in",
+      "steps": [
+        {
+          "caption": "The trainer asks for /admin, with the session cookie.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /admin + cookie"
+            }
+          ]
+        },
+        {
+          "caption": "wrapped() checks the session: admin is True.",
+          "focus": [
+            "wrapped"
+          ],
+          "nodes": {
+            "wrapped": {
+              "status": "ok",
+              "note": "admin? yes ✓"
+            }
+          }
+        },
+        {
+          "caption": "So it calls the real view.",
+          "flows": [
+            {
+              "link": "through",
+              "label": "call"
+            }
+          ],
+          "nodes": {
+            "admin": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "admin() makes the page.",
+          "flows": [
+            {
+              "link": "through",
+              "label": "the page",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "admin": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "The page goes back to the browser.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: registrations",
+              "tone": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

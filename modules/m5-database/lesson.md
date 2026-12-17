@@ -6,15 +6,8 @@ Python comes with one built in: **SQLite**.
 
 ## Why a database
 
-```mermaid
-flowchart LR
-    subgraph Before["Python list"]
-        A["app running: 3 registrations"] --> B["app restarts"] --> C["0 registrations"]
-    end
-    subgraph After["Database file"]
-        D["app running: 3 registrations"] --> E["app restarts"] --> F["still 3, read from campus.db"]
-    end
-```
+:::interactive{type="scene" id="why-database"}
+:::
 
 With a list, a restart loses every registration. With a database, the data is in a
 file, so it is still there when the app starts again.
@@ -136,13 +129,8 @@ Never put visitors' text into SQL with an f-string. A quote in the text breaks t
 and a crafted value can change what the query does. That attack is called **SQL
 injection**.
 
-```mermaid
-flowchart TD
-    T["typed: x' OR '1'='1"] --> F["f-string SQL: WHERE title = 'x' OR '1'='1'"]
-    F --> X["matches every row"]
-    T --> P["placeholder: WHERE title = ?"]
-    P --> S["searched as plain text: no match"]
-```
+:::interactive{type="scene" id="sql-injection"}
+:::
 
 With an f-string, the typed quote ends the text early and `OR '1'='1'` becomes part of
 the query, so it matches everything. With `?`, the whole value is treated as text.
@@ -158,17 +146,8 @@ The values go in a **tuple** after the SQL. One value still needs the comma: `(t
 A Flask app serves many requests. Each request opens a connection when it first needs
 one, keeps it in `g`, and closes it when the request ends.
 
-```mermaid
-sequenceDiagram
-    participant R as Request
-    participant G as g
-    participant D as campus.db
-    R->>G: get_db()
-    G->>D: connect (first time only)
-    R->>D: SELECT … (any number of queries)
-    R->>G: request ends: close_db()
-    G->>D: close
-```
+:::interactive{type="scene" id="connection-per-request"}
+:::
 
 `get_db()` connects once and keeps the connection in `g`. The queries reuse it, and
 `close_db()` closes it when the request is over.
@@ -189,16 +168,8 @@ still works.
 `INSERT`, `UPDATE` and `DELETE` change the database only for your connection until you
 call `commit()`. Then the change is saved in the file, for everyone.
 
-```mermaid
-sequenceDiagram
-    participant A as Connection A
-    participant F as campus.db
-    participant B as Connection B
-    A->>A: INSERT Asha (not saved yet)
-    B->>F: COUNT? sees 0
-    A->>F: commit()
-    B->>F: COUNT? sees 1
-```
+:::interactive{type="scene" id="commit"}
+:::
 
 Connection A inserts a row, but B still counts 0 until A commits. After the commit, B
 counts 1.

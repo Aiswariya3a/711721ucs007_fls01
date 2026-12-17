@@ -1,0 +1,193 @@
+{
+  "description": "After logging in, the browser carries a signed session cookie on every request.",
+  "nodes": [
+    {
+      "id": "trainer",
+      "label": "Trainer",
+      "icon": "person",
+      "x": 0,
+      "y": 55,
+      "detail": "Knows the trainer password."
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 40,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "flask",
+      "label": "Flask app",
+      "icon": "server",
+      "x": 100,
+      "y": 55,
+      "detail": "Your Python program. It waits for requests and answers each one. It signs the session with SECRET_KEY."
+    }
+  ],
+  "links": [
+    {
+      "id": "type",
+      "from": "trainer",
+      "to": "browser",
+      "label": "types"
+    },
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "flask",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "flask",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "login",
+      "label": "Log in, then open /admin",
+      "steps": [
+        {
+          "caption": "The trainer types the password. The browser POSTs it to /login.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST /login"
+            }
+          ]
+        },
+        {
+          "caption": "The password is right, so Flask sets session[\"admin\"] = True.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "ok",
+              "note": "admin = True"
+            }
+          }
+        },
+        {
+          "caption": "Flask answers 302 with Set-Cookie: the session, signed with SECRET_KEY.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "302 + Set-Cookie"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "items": [
+                "session cookie"
+              ]
+            },
+            "flask": {
+              "status": "idle",
+              "note": ""
+            }
+          }
+        },
+        {
+          "caption": "From now on, the browser sends the cookie with every request.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /admin + cookie"
+            }
+          ]
+        },
+        {
+          "caption": "Flask checks the signature and reads the session: admin is True.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "ok",
+              "note": "admin is True ✓"
+            }
+          }
+        },
+        {
+          "caption": "The registrations page comes back.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: registrations",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "edited",
+      "label": "Someone edits the cookie",
+      "steps": [
+        {
+          "caption": "A visitor without the password edits their cookie to say admin = True.",
+          "focus": [
+            "browser"
+          ],
+          "nodes": {
+            "browser": {
+              "items": [
+                "edited cookie"
+              ],
+              "status": "warning",
+              "note": "admin = True?"
+            }
+          }
+        },
+        {
+          "caption": "The browser sends the edited cookie.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /admin + cookie"
+            }
+          ]
+        },
+        {
+          "caption": "The signature doesn't match, so Flask ignores the cookie: no admin.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "warning",
+              "note": "signature wrong"
+            }
+          }
+        },
+        {
+          "caption": "The visitor is sent to the login page. A session can be read, not changed.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "302 → /login",
+              "tone": "warning"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": ""
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

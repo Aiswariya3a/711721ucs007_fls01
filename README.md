@@ -17,15 +17,16 @@ Every page the learner's app makes can be seen in KGPractica's **Preview** tab, 
 
 **How it plays.** 60 levels in six milestones, about 7 hours. Each level is a short Learn card, sometimes a story, then one task. The tasks include quizzes, predict-the-output, fill-in, ordering, SQL queries, debugging, coding with automatic tests, writing tests (TDD), and the 15 project steps. Finishing every project step is required to complete the course.
 
-**Visual by design.** Every Learn card has a diagram, a step-through visualization, or a screenshot:
-- 39 diagrams (request flows, URL maps, template inheritance, the database schema, the login flow);
+**Visual by design.** Every Learn card has an animated scene, a diagram, a step-through visualization, or a screenshot:
+- 16 animated scenes you step through, where requests and data visibly travel between the browser, Flask and the database. Many let you switch between two or three versions of the example: 200, 404 and 500; with and without a redirect; an f-string against a `?` placeholder; with and without `commit()`;
+- 23 diagrams (URL parts, template inheritance, the database schema, the login flow);
 - step-through Python traces and SQL query visualizations;
 - animated tables for the URL map, `request.args` and the session;
 - 13 screenshots of the real app at each stage.
 
 **Placement test.** Learners who know some Flask can take a 12-question test that opens the milestones they already know. They still need to pass those milestones' checkpoints and do every project step.
 
-Requires KGPractica 0.3.1 or newer. Learners' forks are named `<register number>_fls01`.
+Requires KGPractica 0.4.0 or newer. Learners' forks are named `<register number>_fls01`.
 
 ## Packages
 

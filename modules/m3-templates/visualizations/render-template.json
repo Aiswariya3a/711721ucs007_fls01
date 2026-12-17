@@ -1,0 +1,188 @@
+{
+  "description": "The view hands Jinja a template and data, and returns the HTML that comes back.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "view",
+      "label": "events()",
+      "icon": "terminal",
+      "x": 36,
+      "y": 55,
+      "detail": "The view function for /events."
+    },
+    {
+      "id": "data",
+      "label": "EVENTS",
+      "icon": "memory",
+      "x": 36,
+      "y": 0,
+      "detail": "The list of events in data.py."
+    },
+    {
+      "id": "jinja",
+      "label": "Jinja",
+      "icon": "cpu",
+      "x": 74,
+      "y": 55,
+      "detail": "Flask's template engine. It fills a template with your data."
+    },
+    {
+      "id": "tpl",
+      "label": "templates/events.html",
+      "icon": "file",
+      "x": 74,
+      "y": 0,
+      "detail": "The template: HTML with {{ }} values and a for loop."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "view",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "view",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "get",
+      "from": "data",
+      "to": "view"
+    },
+    {
+      "id": "give",
+      "from": "view",
+      "to": "jinja",
+      "label": "render_template"
+    },
+    {
+      "id": "read",
+      "from": "tpl",
+      "to": "jinja"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "render",
+      "label": "Building the events page",
+      "steps": [
+        {
+          "caption": "The browser asks for /events, and Flask calls events().",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "events() uses the list of events.",
+          "flows": [
+            {
+              "link": "get",
+              "label": "4 events"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "note": "events=EVENTS"
+            }
+          }
+        },
+        {
+          "caption": "It hands Jinja the file name and the data.",
+          "flows": [
+            {
+              "link": "give",
+              "label": "events.html + events"
+            }
+          ]
+        },
+        {
+          "caption": "Jinja reads the template from the templates folder.",
+          "flows": [
+            {
+              "link": "read",
+              "label": "events.html"
+            }
+          ],
+          "nodes": {
+            "jinja": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "Jinja fills in the {{ }} values and runs the for loop: one card per event.",
+          "focus": [
+            "jinja"
+          ],
+          "nodes": {
+            "jinja": {
+              "items": [
+                "card 1",
+                "card 2",
+                "card 3",
+                "card 4"
+              ],
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "The finished HTML comes back to the view.",
+          "flows": [
+            {
+              "link": "give",
+              "label": "finished HTML",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "jinja": {
+              "items": [],
+              "status": "idle"
+            }
+          }
+        },
+        {
+          "caption": "The view returns it as the response.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + HTML",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "ok",
+              "note": ""
+            },
+            "browser": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

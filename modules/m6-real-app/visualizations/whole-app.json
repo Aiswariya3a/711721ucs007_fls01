@@ -1,0 +1,291 @@
+{
+  "description": "The finished Campus Events app: pages and the API both reach the database through db.py.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 10,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby screen",
+      "icon": "laptop",
+      "x": 0,
+      "y": 90,
+      "detail": "Another program, such as a screen in the college lobby, reading the JSON API."
+    },
+    {
+      "id": "app",
+      "label": "app.py",
+      "icon": "server",
+      "x": 36,
+      "y": 10,
+      "detail": "The app, its pages, login and error handler."
+    },
+    {
+      "id": "api",
+      "label": "api.py",
+      "icon": "package",
+      "x": 36,
+      "y": 90,
+      "detail": "The JSON API blueprint."
+    },
+    {
+      "id": "dbpy",
+      "label": "db.py",
+      "icon": "file",
+      "x": 68,
+      "y": 50,
+      "detail": "Every SQL query lives here."
+    },
+    {
+      "id": "db",
+      "label": "campus.db",
+      "icon": "database",
+      "x": 100,
+      "y": 50,
+      "detail": "The SQLite database: one file on the disk that keeps the app's data."
+    },
+    {
+      "id": "tpl",
+      "label": "templates + static",
+      "icon": "folder",
+      "x": 75,
+      "y": 0,
+      "detail": "Seven pages that share base.html, and style.css."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "app",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "app",
+      "to": "browser",
+      "bend": 14
+    },
+    {
+      "id": "areq",
+      "from": "lobby",
+      "to": "api",
+      "bend": 14
+    },
+    {
+      "id": "aresp",
+      "from": "api",
+      "to": "lobby",
+      "bend": 14
+    },
+    {
+      "id": "a2d",
+      "from": "app",
+      "to": "dbpy"
+    },
+    {
+      "id": "p2d",
+      "from": "api",
+      "to": "dbpy"
+    },
+    {
+      "id": "sql",
+      "from": "dbpy",
+      "to": "db",
+      "label": "SQL"
+    },
+    {
+      "id": "render",
+      "from": "app",
+      "to": "tpl"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "page",
+      "label": "A page: /events",
+      "steps": [
+        {
+          "caption": "A browser asks app.py for /events.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events"
+            }
+          ],
+          "nodes": {
+            "app": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "app.py asks db.py for the events.",
+          "flows": [
+            {
+              "link": "a2d",
+              "label": "get events"
+            }
+          ]
+        },
+        {
+          "caption": "db.py runs the SQL on campus.db.",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "SELECT …"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The rows come back to db.py…",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "4 rows",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "idle"
+            }
+          }
+        },
+        {
+          "caption": "…and on to app.py.",
+          "flows": [
+            {
+              "link": "a2d",
+              "label": "4 events",
+              "reverse": true
+            }
+          ]
+        },
+        {
+          "caption": "app.py builds the page from the templates and the stylesheet.",
+          "flows": [
+            {
+              "link": "render",
+              "label": "events.html"
+            }
+          ]
+        },
+        {
+          "caption": "The finished page goes to the browser.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + HTML page",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "app": {
+              "status": "ok"
+            },
+            "browser": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "The API: /api/events",
+      "steps": [
+        {
+          "caption": "The lobby screen asks api.py for /api/events.",
+          "flows": [
+            {
+              "link": "areq",
+              "label": "GET /api/events"
+            }
+          ],
+          "nodes": {
+            "api": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "api.py asks the same db.py for the events.",
+          "flows": [
+            {
+              "link": "p2d",
+              "label": "get events"
+            }
+          ]
+        },
+        {
+          "caption": "db.py runs the SQL on campus.db.",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "SELECT …"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The rows come back to db.py…",
+          "flows": [
+            {
+              "link": "sql",
+              "label": "4 rows",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "idle"
+            }
+          }
+        },
+        {
+          "caption": "…and on to api.py.",
+          "flows": [
+            {
+              "link": "p2d",
+              "label": "4 events",
+              "reverse": true
+            }
+          ]
+        },
+        {
+          "caption": "No templates here: the API sends plain data, and the lobby screen draws it.",
+          "flows": [
+            {
+              "link": "aresp",
+              "label": "200 + JSON",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "api": {
+              "status": "ok"
+            },
+            "lobby": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

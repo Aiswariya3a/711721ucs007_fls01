@@ -1,0 +1,255 @@
+{
+  "description": "Flask looks each path up in the URL map and calls that route's function.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 50,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "flask",
+      "label": "Flask (URL map)",
+      "icon": "load-balancer",
+      "x": 42,
+      "y": 50,
+      "detail": "Flask's table of paths and the functions that answer them. @app.route adds to it. The chips under it are the paths it knows."
+    },
+    {
+      "id": "home",
+      "label": "home()",
+      "icon": "terminal",
+      "x": 100,
+      "y": 0,
+      "detail": "Answers / with \"Welcome\"."
+    },
+    {
+      "id": "about",
+      "label": "about()",
+      "icon": "terminal",
+      "x": 100,
+      "y": 50,
+      "detail": "Answers /about."
+    },
+    {
+      "id": "nf",
+      "label": "404 Not Found",
+      "icon": "file",
+      "x": 100,
+      "y": 100,
+      "detail": "Flask's own page for paths with no route."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "flask",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "flask",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "h",
+      "from": "flask",
+      "to": "home"
+    },
+    {
+      "id": "a",
+      "from": "flask",
+      "to": "about"
+    },
+    {
+      "id": "x",
+      "from": "flask",
+      "to": "nf",
+      "style": "dashed"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "home",
+      "label": "GET /",
+      "steps": [
+        {
+          "caption": "The browser asks for /.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "items": [
+                "/",
+                "/about"
+              ]
+            }
+          }
+        },
+        {
+          "caption": "Flask finds / in the URL map and calls home().",
+          "flows": [
+            {
+              "link": "h",
+              "label": "call"
+            }
+          ],
+          "nodes": {
+            "home": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "home() returns its text.",
+          "flows": [
+            {
+              "link": "h",
+              "label": "Welcome",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "home": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "Flask sends it to the browser with 200 OK.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: Welcome",
+              "tone": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "label": "GET /about",
+      "steps": [
+        {
+          "caption": "The browser asks for /about.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /about"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "items": [
+                "/",
+                "/about"
+              ]
+            }
+          }
+        },
+        {
+          "caption": "Flask finds /about and calls about(). Each path has its own function.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "call"
+            }
+          ],
+          "nodes": {
+            "about": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "about() returns its text.",
+          "flows": [
+            {
+              "link": "a",
+              "label": "We run events…",
+              "reverse": true
+            }
+          ],
+          "nodes": {
+            "about": {
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "Flask sends it to the browser with 200 OK.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: We run events…",
+              "tone": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "GET /contact",
+      "steps": [
+        {
+          "caption": "The browser asks for /contact.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /contact"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "items": [
+                "/",
+                "/about"
+              ]
+            }
+          }
+        },
+        {
+          "caption": "/contact is not in the URL map, so none of your functions is called.",
+          "flows": [
+            {
+              "link": "x",
+              "label": "no route",
+              "tone": "warning"
+            }
+          ],
+          "nodes": {
+            "flask": {
+              "status": "warning",
+              "note": "no /contact"
+            },
+            "nf": {
+              "status": "warning"
+            }
+          }
+        },
+        {
+          "caption": "Flask answers 404 Not Found by itself.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "404 Not Found",
+              "tone": "warning"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -55,16 +55,8 @@ with the right status code.
 HTTP forgets: every request arrives on its own. To remember a visitor, the server gives
 the browser a **cookie**, and the browser sends it back with every request.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Flask
-    B->>F: POST /login (password)
-    F-->>B: 302 + Set-Cookie: session=…signed…
-    B->>F: GET /admin + Cookie: session=…
-    Note over F: session["admin"] is True
-    F-->>B: 200, the registrations
-```
+:::interactive{type="scene" id="session-cookie"}
+:::
 
 After the login, the browser carries the session cookie, and Flask reads
 `session["admin"]` from it on every later request.
@@ -92,12 +84,8 @@ def login_required(view):
     return wrapped
 ```
 
-```mermaid
-flowchart LR
-    R["GET /admin"] --> W["wrapped()"]
-    W -- "not logged in" --> L["redirect to /login"]
-    W -- "logged in" --> V["admin(): the real page"]
-```
+:::interactive{type="scene" id="login-required"}
+:::
 
 The request reaches `wrapped` first. It sends visitors who aren't logged in to the login
 page, and lets everyone else through to the real view.
@@ -231,15 +219,8 @@ The last step adds this dashboard. Then Campus Events is complete:
 | `templates/` | Seven pages that share `base.html` |
 | `static/style.css` | The look |
 
-```mermaid
-flowchart LR
-    B["Browser"] --> A["app.py"]
-    P["Lobby screen"] --> API["api.py"]
-    A --> D["db.py"]
-    API --> D
-    D --> F["campus.db"]
-    A --> T["templates + static"]
-```
+:::interactive{type="scene" id="whole-app"}
+:::
 
 Browsers reach the pages in `app.py`, and other programs reach `api.py`. Both read and
 write the database through `db.py`, and `app.py` builds its pages from the templates.

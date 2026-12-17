@@ -9,14 +9,8 @@ A `<form>` with `method="get"` turns its inputs into a query string.
 </form>
 ```
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant F as Flask
-    Note over B: types "work", presses Search
-    B->>F: GET /events?q=work
-    F-->>B: only the events matching "work"
-```
+:::interactive{type="scene" id="search-get"}
+:::
 
 The input's `name` becomes the key in the URL. Searching for "work" makes the browser
 load `/events?q=work`, which you can bookmark and share.

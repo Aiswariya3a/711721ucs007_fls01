@@ -1,0 +1,194 @@
+{
+  "description": "A change is saved for everyone only when its connection calls commit().",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Connection A",
+      "icon": "terminal",
+      "x": 0,
+      "y": 10,
+      "detail": "The request that registers Asha."
+    },
+    {
+      "id": "db",
+      "label": "campus.db",
+      "icon": "database",
+      "x": 50,
+      "y": 95,
+      "detail": "The SQLite database: one file on the disk that keeps the app's data."
+    },
+    {
+      "id": "b",
+      "label": "Connection B",
+      "icon": "terminal",
+      "x": 100,
+      "y": 10,
+      "detail": "Another request, counting registrations."
+    }
+  ],
+  "links": [
+    {
+      "id": "aw",
+      "from": "a",
+      "to": "db"
+    },
+    {
+      "id": "bq",
+      "from": "b",
+      "to": "db"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "commit",
+      "label": "With commit()",
+      "steps": [
+        {
+          "caption": "A inserts Asha. Until A commits, the row exists only for A.",
+          "focus": [
+            "a"
+          ],
+          "nodes": {
+            "a": {
+              "items": [
+                "Asha"
+              ],
+              "status": "busy",
+              "note": "not saved yet"
+            }
+          }
+        },
+        {
+          "caption": "B asks the database how many registrations there are.",
+          "flows": [
+            {
+              "link": "bq",
+              "label": "COUNT?"
+            }
+          ]
+        },
+        {
+          "caption": "B sees 0: A's row isn't saved yet.",
+          "flows": [
+            {
+              "link": "bq",
+              "label": "0",
+              "reverse": true
+            }
+          ],
+          "metrics": {
+            "B counts": "0"
+          }
+        },
+        {
+          "caption": "A calls commit(). The row is written to the file.",
+          "flows": [
+            {
+              "link": "aw",
+              "label": "commit()"
+            }
+          ],
+          "nodes": {
+            "a": {
+              "status": "ok",
+              "note": "",
+              "items": []
+            },
+            "db": {
+              "items": [
+                "Asha"
+              ],
+              "status": "ok"
+            }
+          }
+        },
+        {
+          "caption": "B asks again.",
+          "flows": [
+            {
+              "link": "bq",
+              "label": "COUNT?"
+            }
+          ]
+        },
+        {
+          "caption": "Now B counts 1.",
+          "flows": [
+            {
+              "link": "bq",
+              "label": "1",
+              "reverse": true,
+              "tone": "success"
+            }
+          ],
+          "metrics": {
+            "B counts": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "forgot",
+      "label": "Forgot commit()",
+      "steps": [
+        {
+          "caption": "A inserts Asha. Until A commits, the row exists only for A.",
+          "focus": [
+            "a"
+          ],
+          "nodes": {
+            "a": {
+              "items": [
+                "Asha"
+              ],
+              "status": "busy",
+              "note": "not saved yet"
+            }
+          }
+        },
+        {
+          "caption": "The request ends and A's connection closes, without commit().",
+          "focus": [
+            "a"
+          ],
+          "nodes": {
+            "a": {
+              "status": "offline",
+              "items": [],
+              "note": "closed"
+            }
+          }
+        },
+        {
+          "caption": "B asks how many registrations there are.",
+          "flows": [
+            {
+              "link": "bq",
+              "label": "COUNT?"
+            }
+          ]
+        },
+        {
+          "caption": "B counts 0. Asha's registration is gone for good.",
+          "flows": [
+            {
+              "link": "bq",
+              "label": "0",
+              "reverse": true,
+              "tone": "danger"
+            }
+          ],
+          "nodes": {
+            "db": {
+              "status": "warning",
+              "note": "no Asha"
+            }
+          },
+          "metrics": {
+            "B counts": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

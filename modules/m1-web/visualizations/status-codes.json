@@ -1,0 +1,237 @@
+{
+  "description": "How a server picks the status code: 200, 404 or 500.",
+  "nodes": [
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 0,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "flask",
+      "label": "Flask (URL map)",
+      "icon": "load-balancer",
+      "x": 45,
+      "y": 55,
+      "detail": "Flask's table of paths and the functions that answer them. @app.route adds to it."
+    },
+    {
+      "id": "view",
+      "label": "Your view function",
+      "icon": "terminal",
+      "x": 100,
+      "y": 55,
+      "detail": "The Python function under @app.route. Flask calls it to make the page."
+    }
+  ],
+  "links": [
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "flask",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "flask",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    },
+    {
+      "id": "call",
+      "from": "flask",
+      "to": "view",
+      "label": "calls"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ok",
+      "label": "200 OK",
+      "steps": [
+        {
+          "caption": "The browser asks for /events.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events"
+            }
+          ]
+        },
+        {
+          "caption": "Flask looks up /events in the URL map and finds a route.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "note": "/events ✓"
+            }
+          }
+        },
+        {
+          "caption": "Flask calls the view function. Its code runs to the end.",
+          "flows": [
+            {
+              "link": "call",
+              "label": "events()"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "ok",
+              "note": "finished"
+            }
+          }
+        },
+        {
+          "caption": "The view hands back the page.",
+          "flows": [
+            {
+              "link": "call",
+              "label": "the page",
+              "reverse": true
+            }
+          ]
+        },
+        {
+          "caption": "The page goes to the browser with 200 OK: success.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 OK",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "ok"
+            }
+          },
+          "metrics": {
+            "Status": "200 OK"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "label": "404 Not Found",
+      "steps": [
+        {
+          "caption": "You mistype the address, so the browser asks for /evnts.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /evnts"
+            }
+          ]
+        },
+        {
+          "caption": "Flask looks up /evnts. No route matches.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "status": "warning",
+              "note": "no route for /evnts"
+            }
+          }
+        },
+        {
+          "caption": "Your code never runs. Flask answers 404 Not Found by itself.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "404 Not Found",
+              "tone": "warning"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "warning"
+            }
+          },
+          "metrics": {
+            "Status": "404 Not Found"
+          }
+        }
+      ]
+    },
+    {
+      "id": "crash",
+      "label": "500 Server Error",
+      "steps": [
+        {
+          "caption": "The browser asks for /events.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events"
+            }
+          ]
+        },
+        {
+          "caption": "Flask finds the route for /events.",
+          "focus": [
+            "flask"
+          ],
+          "nodes": {
+            "flask": {
+              "note": "/events ✓"
+            }
+          }
+        },
+        {
+          "caption": "Flask calls the view function.",
+          "flows": [
+            {
+              "link": "call",
+              "label": "events()"
+            }
+          ],
+          "nodes": {
+            "view": {
+              "status": "busy"
+            }
+          }
+        },
+        {
+          "caption": "The view's code crashes with an error before it finishes.",
+          "focus": [
+            "view"
+          ],
+          "nodes": {
+            "view": {
+              "status": "error",
+              "note": "crashed: KeyError"
+            }
+          }
+        },
+        {
+          "caption": "Flask answers 500 Internal Server Error: the server's code failed.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "500 Server Error",
+              "tone": "danger"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "error"
+            }
+          },
+          "metrics": {
+            "Status": "500 Server Error"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "description": "get_db() opens one connection per request, keeps it in g, and close_db() closes it.",
+  "nodes": [
+    {
+      "id": "req",
+      "label": "A request",
+      "icon": "browser",
+      "x": 0,
+      "y": 60,
+      "detail": "One visit to one page."
+    },
+    {
+      "id": "g",
+      "label": "g (this request)",
+      "icon": "memory",
+      "x": 50,
+      "y": 0,
+      "detail": "A place to keep things for one request only."
+    },
+    {
+      "id": "db",
+      "label": "campus.db",
+      "icon": "database",
+      "x": 100,
+      "y": 60,
+      "detail": "The SQLite database: one file on the disk that keeps the app's data."
+    }
+  ],
+  "links": [
+    {
+      "id": "ask",
+      "from": "req",
+      "to": "g",
+      "label": "get_db()"
+    },
+    {
+      "id": "conn",
+      "from": "g",
+      "to": "db",
+      "label": "connect / close"
+    },
+    {
+      "id": "q",
+      "from": "req",
+      "to": "db",
+      "label": "query",
+      "bend": -8
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "request",
+      "label": "One request",
+      "steps": [
+        {
+          "caption": "The view calls get_db(). g has no connection yet.",
+          "flows": [
+            {
+              "link": "ask",
+              "label": "get_db()"
+            }
+          ],
+          "nodes": {
+            "g": {
+              "note": "empty"
+            }
+          },
+          "metrics": {
+            "Connections opened": "0",
+            "Queries": "0"
+          }
+        },
+        {
+          "caption": "So get_db() connects to campus.db and keeps the connection in g.",
+          "flows": [
+            {
+              "link": "conn",
+              "label": "connect"
+            }
+          ],
+          "nodes": {
+            "g": {
+              "items": [
+                "connection"
+              ],
+              "note": ""
+            }
+          },
+          "metrics": {
+            "Connections opened": "1"
+          }
+        },
+        {
+          "caption": "The view runs a query on that connection.",
+          "flows": [
+            {
+              "link": "q",
+              "label": "SELECT …"
+            }
+          ],
+          "metrics": {
+            "Queries": "1"
+          }
+        },
+        {
+          "caption": "Later in the same request, get_db() returns the same connection from g.",
+          "flows": [
+            {
+              "link": "ask",
+              "label": "same connection",
+              "reverse": true
+            }
+          ]
+        },
+        {
+          "caption": "Another query reuses it. Still one connection.",
+          "flows": [
+            {
+              "link": "q",
+              "label": "SELECT …"
+            }
+          ],
+          "metrics": {
+            "Queries": "2"
+          }
+        },
+        {
+          "caption": "The request ends. close_db() closes the connection, and g is cleared.",
+          "flows": [
+            {
+              "link": "conn",
+              "label": "close"
+            }
+          ],
+          "nodes": {
+            "g": {
+              "items": [],
+              "status": "ok",
+              "note": "closed"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

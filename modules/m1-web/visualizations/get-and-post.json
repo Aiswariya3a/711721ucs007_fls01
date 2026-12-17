@@ -1,0 +1,164 @@
+{
+  "description": "GET shows a page; POST sends a form; the server answers with a redirect.",
+  "nodes": [
+    {
+      "id": "asha",
+      "label": "Asha",
+      "icon": "person",
+      "x": 0,
+      "y": 55,
+      "detail": "A student registering for an event."
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "icon": "browser",
+      "x": 40,
+      "y": 55,
+      "detail": "Chrome, Edge or Firefox: the program that asks for pages and draws them."
+    },
+    {
+      "id": "server",
+      "label": "Flask app",
+      "icon": "server",
+      "x": 100,
+      "y": 55,
+      "detail": "Your Python program. It waits for requests and answers each one. The chips under it are the saved registrations."
+    }
+  ],
+  "links": [
+    {
+      "id": "type",
+      "from": "asha",
+      "to": "browser",
+      "label": "clicks, types"
+    },
+    {
+      "id": "req",
+      "from": "browser",
+      "to": "server",
+      "label": "request",
+      "bend": 14
+    },
+    {
+      "id": "resp",
+      "from": "server",
+      "to": "browser",
+      "label": "response",
+      "bend": 14
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "register",
+      "label": "Registering for an event",
+      "steps": [
+        {
+          "caption": "Asha opens the event page. The browser sends GET: \"show me\".",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/1"
+            }
+          ],
+          "metrics": {
+            "Registered": "0"
+          }
+        },
+        {
+          "caption": "The server answers with the page, which has a registration form.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200 + form",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "shows the form"
+            }
+          }
+        },
+        {
+          "caption": "Asha types her name and presses Register.",
+          "flows": [
+            {
+              "link": "type",
+              "label": "name=Asha"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": "name=Asha"
+            }
+          }
+        },
+        {
+          "caption": "The browser sends POST: \"take this\". The name travels in the request.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "POST …/register"
+            }
+          ]
+        },
+        {
+          "caption": "The server saves the registration. A POST can change data.",
+          "focus": [
+            "server"
+          ],
+          "nodes": {
+            "server": {
+              "items": [
+                "Asha"
+              ],
+              "status": "ok"
+            }
+          },
+          "metrics": {
+            "Registered": "1"
+          }
+        },
+        {
+          "caption": "It answers 302: \"go back to /events/1\".",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "302 → /events/1"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "note": ""
+            }
+          }
+        },
+        {
+          "caption": "The browser follows the redirect with a GET.",
+          "flows": [
+            {
+              "link": "req",
+              "label": "GET /events/1"
+            }
+          ]
+        },
+        {
+          "caption": "The event page now shows 1 registered.",
+          "flows": [
+            {
+              "link": "resp",
+              "label": "200: 1 registered",
+              "tone": "success"
+            }
+          ],
+          "nodes": {
+            "browser": {
+              "status": "ok"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

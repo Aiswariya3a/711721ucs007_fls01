@@ -12,12 +12,8 @@ def about():
     return "We run events for students"
 ```
 
-```mermaid
-flowchart LR
-    R1["GET /"] --> H["home()"]
-    R2["GET /about"] --> A["about()"]
-    R3["GET /contact"] --> X["404 Not Found"]
-```
+:::interactive{type="scene" id="one-route-per-page"}
+:::
 
 Requests for `/` and `/about` each reach their own function. `/contact` has no route, so
 Flask answers 404 by itself.
