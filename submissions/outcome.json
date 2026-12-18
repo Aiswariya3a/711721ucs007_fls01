@@ -1,14 +1,14 @@
 {
   "checkpoints": [
     {
-      "best_percent": 14,
+      "best_percent": 67,
       "module_id": "m1-web",
       "needed_percent": 60,
-      "passed": false,
+      "passed": true,
       "title": "How the web works, and your first Flask app"
     },
     {
-      "best_percent": null,
+      "best_percent": 0,
       "module_id": "m2-routes",
       "needed_percent": 60,
       "passed": false,
@@ -45,13 +45,13 @@
   ],
   "content_id": "flask-from-zero",
   "course_complete": false,
-  "modules_complete": 0,
+  "modules_complete": 1,
   "modules_total": 6,
   "outcome": "Build, run and explain your own Campus Events web app in Flask: it lists events from a database, lets students search and register through validated forms, serves a JSON API, and has a trainer page behind a login.",
   "project": {
     "finished": false,
     "id": "campus-events",
-    "steps_passed": 0,
+    "steps_passed": 1,
     "steps_total": 15,
     "title": "Campus Events"
   },
@@ -60,19 +60,19 @@
       "id": "web-basics",
       "modules": [
         {
-          "done": false,
+          "done": true,
           "module_id": "m1-web",
           "title": "How the web works, and your first Flask app"
         }
       ],
-      "state": "practising",
+      "state": "can_do",
       "title": "I can explain what happens between a browser and a web server"
     },
     {
       "id": "routes",
       "modules": [
         {
-          "done": false,
+          "done": true,
           "module_id": "m1-web",
           "title": "How the web works, and your first Flask app"
         },
@@ -199,6 +199,6 @@
       "title": "I can test my app with Flask's test client"
     }
   ],
-  "skills_can_do": 0,
+  "skills_can_do": 1,
   "title": "Flask from Zero"
 }

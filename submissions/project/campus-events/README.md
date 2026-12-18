@@ -2,7 +2,7 @@
 
 A website where students see the college's buildathons, workshops and FDPs, search them, and register. It grows over 15 steps: from one line of text to a database-backed app with a JSON API, a trainer login and friendly error pages.
 
-The file `app.py` is the one that runs. Steps done: 0 of 15.
+The file `app.py` is the one that runs. Steps done: 1 of 15.
 
 ## What it does when it's finished
 
