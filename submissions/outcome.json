@@ -1,7 +1,7 @@
 {
   "checkpoints": [
     {
-      "best_percent": null,
+      "best_percent": 0,
       "module_id": "m1-web",
       "needed_percent": 60,
       "passed": false,
