@@ -3,16 +3,16 @@
   "content_id": "flask-from-zero",
   "content_version": "1.1.0",
   "course_commit": "5e8465010b9c4526af520200ba7ac2ee11dc8350",
-  "generated_at": "2026-12-18T04:08:48Z",
+  "generated_at": "2026-12-18T05:54:18Z",
   "installation_id": "d18a2e9b-741c-44aa-bbf6-35a46b0331e5",
   "integrity_flags": [],
-  "log_head_hash": "29f0d72df9284dccb159eb86a0bfedccbc647649385f5d5bd85d818eeea2707f",
-  "log_head_seq": 8,
-  "previous_commit": "cb6ad7e2af1e3d0dc791d51c240787ea4288868c",
-  "previous_snapshot_hash": "886a1e06317d60e9a3da2d7efb41febdad75731a8b9fac6f62d3b42d26c457ba",
+  "log_head_hash": "be7ec6cb2000a01866f36c660741139cbf384638783103dd69e45609b21ce7e1",
+  "log_head_seq": 12,
+  "previous_commit": "620169205010a7df556c01a7e20129f663762b13",
+  "previous_snapshot_hash": "ad1afeb1ed4c32e0ae77b5cf8c802fc4b148a8bd767e5d81235422feafb129ba",
   "sealed_count": 0,
   "sealed_head_sha256": null,
-  "snapshot_id": "6a7860b8-67c5-47b6-957e-af25a6dd6f2e",
+  "snapshot_id": "72c9cb69-cf77-4c9a-a0e2-ee3a4afbece6",
   "snapshot_schema_version": "1.0",
   "summary": {
     "achievements": [
@@ -92,7 +92,7 @@
         "activities_total": 9,
         "best_assessment": {
           "max": 7000,
-          "score": 0
+          "score": 1000
         },
         "module_id": "m1-web"
       },
