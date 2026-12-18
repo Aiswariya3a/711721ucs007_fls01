@@ -1,0 +1,204 @@
+{
+  "checkpoints": [
+    {
+      "best_percent": null,
+      "module_id": "m1-web",
+      "needed_percent": 60,
+      "passed": false,
+      "title": "How the web works, and your first Flask app"
+    },
+    {
+      "best_percent": null,
+      "module_id": "m2-routes",
+      "needed_percent": 60,
+      "passed": false,
+      "title": "Routes and URLs"
+    },
+    {
+      "best_percent": null,
+      "module_id": "m3-templates",
+      "needed_percent": 60,
+      "passed": false,
+      "title": "Templates and style"
+    },
+    {
+      "best_percent": null,
+      "module_id": "m4-forms",
+      "needed_percent": 60,
+      "passed": false,
+      "title": "Forms and user input"
+    },
+    {
+      "best_percent": null,
+      "module_id": "m5-database",
+      "needed_percent": 60,
+      "passed": false,
+      "title": "Saving data with SQLite"
+    },
+    {
+      "best_percent": null,
+      "module_id": "m6-real-app",
+      "needed_percent": 60,
+      "passed": false,
+      "title": "Grow it into a real app"
+    }
+  ],
+  "content_id": "flask-from-zero",
+  "course_complete": false,
+  "modules_complete": 0,
+  "modules_total": 6,
+  "outcome": "Build, run and explain your own Campus Events web app in Flask: it lists events from a database, lets students search and register through validated forms, serves a JSON API, and has a trainer page behind a login.",
+  "project": {
+    "finished": false,
+    "id": "campus-events",
+    "steps_passed": 0,
+    "steps_total": 15,
+    "title": "Campus Events"
+  },
+  "skills": [
+    {
+      "id": "web-basics",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m1-web",
+          "title": "How the web works, and your first Flask app"
+        }
+      ],
+      "state": "practising",
+      "title": "I can explain what happens between a browser and a web server"
+    },
+    {
+      "id": "routes",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m1-web",
+          "title": "How the web works, and your first Flask app"
+        },
+        {
+          "done": false,
+          "module_id": "m2-routes",
+          "title": "Routes and URLs"
+        }
+      ],
+      "state": "practising",
+      "title": "I can connect URLs to Python functions with routes"
+    },
+    {
+      "id": "templates",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m3-templates",
+          "title": "Templates and style"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can build pages from templates with loops, conditions and inheritance"
+    },
+    {
+      "id": "static",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m3-templates",
+          "title": "Templates and style"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can style my pages with a CSS file served by Flask"
+    },
+    {
+      "id": "forms",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m4-forms",
+          "title": "Forms and user input"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can read query strings and forms, and redirect after a POST"
+    },
+    {
+      "id": "validation",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m4-forms",
+          "title": "Forms and user input"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can check what users type and show a helpful error"
+    },
+    {
+      "id": "sql",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m5-database",
+          "title": "Saving data with SQLite"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can ask a database questions with SELECT, WHERE and JOIN"
+    },
+    {
+      "id": "database",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m5-database",
+          "title": "Saving data with SQLite"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can save and load my app's data with SQLite"
+    },
+    {
+      "id": "api",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m6-real-app",
+          "title": "Grow it into a real app"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can build a JSON API in a blueprint"
+    },
+    {
+      "id": "auth",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m6-real-app",
+          "title": "Grow it into a real app"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can protect a page with a login and a session"
+    },
+    {
+      "id": "testing",
+      "modules": [
+        {
+          "done": false,
+          "module_id": "m4-forms",
+          "title": "Forms and user input"
+        },
+        {
+          "done": false,
+          "module_id": "m6-real-app",
+          "title": "Grow it into a real app"
+        }
+      ],
+      "state": "not_started",
+      "title": "I can test my app with Flask's test client"
+    }
+  ],
+  "skills_can_do": 0,
+  "title": "Flask from Zero"
+}
