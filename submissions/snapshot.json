@@ -3,16 +3,16 @@
   "content_id": "flask-from-zero",
   "content_version": "1.1.0",
   "course_commit": "5e8465010b9c4526af520200ba7ac2ee11dc8350",
-  "generated_at": "2026-12-18T05:54:18Z",
+  "generated_at": "2026-12-18T08:15:27Z",
   "installation_id": "d18a2e9b-741c-44aa-bbf6-35a46b0331e5",
   "integrity_flags": [],
-  "log_head_hash": "be7ec6cb2000a01866f36c660741139cbf384638783103dd69e45609b21ce7e1",
-  "log_head_seq": 12,
-  "previous_commit": "620169205010a7df556c01a7e20129f663762b13",
-  "previous_snapshot_hash": "ad1afeb1ed4c32e0ae77b5cf8c802fc4b148a8bd767e5d81235422feafb129ba",
+  "log_head_hash": "86f7f5962e0d1cd8396fc4f6153913e24d5f81d3cfafff2ea7b56a489730ef06",
+  "log_head_seq": 14,
+  "previous_commit": "7fe0c18d6d0bcdb1f32e910fbbda8de4804c1152",
+  "previous_snapshot_hash": "2b57bdbf172a1339620294db595a5e7a7d6aa854571f804d15da837bbd3cc155",
   "sealed_count": 0,
   "sealed_head_sha256": null,
-  "snapshot_id": "72c9cb69-cf77-4c9a-a0e2-ee3a4afbece6",
+  "snapshot_id": "53e3468a-a78c-452b-8be6-b805d064fddf",
   "snapshot_schema_version": "1.0",
   "summary": {
     "achievements": [
@@ -32,9 +32,12 @@
           },
           {
             "activity_id": "m1-get-or-post",
-            "attempts": 0,
-            "best_score": null,
-            "passed": false
+            "attempts": 2,
+            "best_score": {
+              "max": 1,
+              "score": 1
+            },
+            "passed": true
           },
           {
             "activity_id": "m1-html-order",
@@ -88,7 +91,7 @@
             "passed": true
           }
         ],
-        "activities_passed": 3,
+        "activities_passed": 4,
         "activities_total": 9,
         "best_assessment": {
           "max": 7000,
@@ -443,7 +446,7 @@
         "module_id": "m6-real-app"
       }
     ],
-    "xp_total": 30
+    "xp_total": 41
   },
   "work_files": []
 }
