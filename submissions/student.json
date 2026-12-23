@@ -1,12 +1,23 @@
 {
+  "department": "SOI-AD",
   "history": [
     {
+      "department": null,
       "name": "Aiswariya",
       "recorded_at": "2026-12-18T03:08:28Z",
-      "register_number": "711721UCS007"
+      "register_number": "711721UCS007",
+      "role": "student"
+    },
+    {
+      "department": "SOI-AD",
+      "name": "Aiswariya",
+      "recorded_at": "2026-12-23T17:00:14Z",
+      "register_number": "905488",
+      "role": "teacher"
     }
   ],
   "name": "Aiswariya",
-  "recorded_at": "2026-12-18T03:08:28Z",
-  "register_number": "711721UCS007"
+  "recorded_at": "2026-12-23T17:00:14Z",
+  "register_number": "905488",
+  "role": "teacher"
 }
