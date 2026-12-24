@@ -3,16 +3,16 @@
   "content_id": "flask-from-zero",
   "content_version": "1.1.0",
   "course_commit": "5e8465010b9c4526af520200ba7ac2ee11dc8350",
-  "generated_at": "2026-12-24T01:21:54Z",
+  "generated_at": "2026-12-24T01:22:41Z",
   "installation_id": "d18a2e9b-741c-44aa-bbf6-35a46b0331e5",
   "integrity_flags": [],
-  "log_head_hash": "ba9ed824e195fbc16debe6fd57de3e34fb07f6e88308faa3fd96f9fb69e1f27b",
-  "log_head_seq": 48,
-  "previous_commit": "6a66c8292dd25bbf058c06412ecbbd7fe92d8363",
-  "previous_snapshot_hash": "f1166754a1c3a3d273a9144217bc979a5b8339b4bef467057a982283598f0bd0",
+  "log_head_hash": "3dbe459e7d0afc130b6b0952a2684e30acb017bec543b12def8626035a41d991",
+  "log_head_seq": 50,
+  "previous_commit": "56188498d57a56c5d23791f528c7655e1cd233a8",
+  "previous_snapshot_hash": "56eb1ba997a2717604461b774834b85c21983385cc970a9909d2bda2c7021995",
   "sealed_count": 0,
   "sealed_head_sha256": null,
-  "snapshot_id": "b38db690-e719-469d-b290-b55502827c0a",
+  "snapshot_id": "53166f01-3627-4045-b034-28393f2c50ca",
   "snapshot_schema_version": "1.0",
   "summary": {
     "achievements": [
@@ -31,6 +31,10 @@
       {
         "earned_at": "2026-12-23T17:46:46Z",
         "id": "three_learning_days"
+      },
+      {
+        "earned_at": "2026-12-24T01:22:40Z",
+        "id": "independent_thinker"
       }
     ],
     "modules": [
@@ -151,9 +155,12 @@
           },
           {
             "activity_id": "m2-fill-variable",
-            "attempts": 0,
-            "best_score": null,
-            "passed": false
+            "attempts": 2,
+            "best_score": {
+              "max": 2,
+              "score": 2
+            },
+            "passed": true
           },
           {
             "activity_id": "m2-fix-endpoint",
@@ -186,7 +193,7 @@
             "passed": false
           }
         ],
-        "activities_passed": 1,
+        "activities_passed": 2,
         "activities_total": 9,
         "best_assessment": {
           "max": 8000,
@@ -479,7 +486,7 @@
         "module_id": "m6-real-app"
       }
     ],
-    "xp_total": 110
+    "xp_total": 123
   },
   "work_files": [
     "work/m2-routes/m2-about-route.py"
