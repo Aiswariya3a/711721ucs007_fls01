@@ -3,16 +3,16 @@
   "content_id": "flask-from-zero",
   "content_version": "1.1.0",
   "course_commit": "5e8465010b9c4526af520200ba7ac2ee11dc8350",
-  "generated_at": "2026-12-24T01:31:48Z",
+  "generated_at": "2026-12-24T04:56:59Z",
   "installation_id": "d18a2e9b-741c-44aa-bbf6-35a46b0331e5",
   "integrity_flags": [],
-  "log_head_hash": "36dd3fbe1abb84d44745940ec2b12fc1ec5f2a3f0265bbefe7f6cb7d1ebf5f3e",
-  "log_head_seq": 53,
-  "previous_commit": "e8068843336e3555c279ab51fa94abec2194500d",
-  "previous_snapshot_hash": "3e47097fb70a1b0da1e70891d7e8fa0c9538e027028bb895041d245457daa468",
+  "log_head_hash": "35b894c813fbed8cf6625064956db36b20d215f061cd336b753636da6381bc95",
+  "log_head_seq": 56,
+  "previous_commit": "e4011270518f3b95b4fa54d350111580412d0953",
+  "previous_snapshot_hash": "8e2d45ce299125f98d96375593b2f112f4cf88825982f956e79e4404bf8616a1",
   "sealed_count": 0,
   "sealed_head_sha256": null,
-  "snapshot_id": "51222a58-0432-4ad6-a4c3-a06a639508e6",
+  "snapshot_id": "f73666b5-86ce-4e10-8739-2282863d7d3c",
   "snapshot_schema_version": "1.0",
   "summary": {
     "achievements": [
@@ -134,7 +134,7 @@
         "activities": [
           {
             "activity_id": "m2-about-route",
-            "attempts": 2,
+            "attempts": 3,
             "best_score": {
               "max": 3,
               "score": 3
@@ -143,9 +143,12 @@
           },
           {
             "activity_id": "m2-converters",
-            "attempts": 0,
-            "best_score": null,
-            "passed": false
+            "attempts": 1,
+            "best_score": {
+              "max": 4,
+              "score": 4
+            },
+            "passed": true
           },
           {
             "activity_id": "m2-fill-url-for",
@@ -155,7 +158,7 @@
           },
           {
             "activity_id": "m2-fill-variable",
-            "attempts": 2,
+            "attempts": 3,
             "best_score": {
               "max": 2,
               "score": 2
@@ -193,7 +196,7 @@
             "passed": false
           }
         ],
-        "activities_passed": 2,
+        "activities_passed": 3,
         "activities_total": 9,
         "best_assessment": {
           "max": 8000,
@@ -486,7 +489,7 @@
         "module_id": "m6-real-app"
       }
     ],
-    "xp_total": 123
+    "xp_total": 136
   },
   "work_files": [
     "work/m2-routes/m2-about-route.py"
