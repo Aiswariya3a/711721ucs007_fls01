@@ -1,18 +1,18 @@
 {
-  "app_version": "0.7.0",
+  "app_version": "0.8.2",
   "content_id": "flask-from-zero",
   "content_version": "1.1.0",
   "course_commit": "5e8465010b9c4526af520200ba7ac2ee11dc8350",
-  "generated_at": "2026-12-24T04:56:59Z",
+  "generated_at": "2026-12-31T07:26:14Z",
   "installation_id": "d18a2e9b-741c-44aa-bbf6-35a46b0331e5",
   "integrity_flags": [],
-  "log_head_hash": "35b894c813fbed8cf6625064956db36b20d215f061cd336b753636da6381bc95",
-  "log_head_seq": 56,
-  "previous_commit": "e4011270518f3b95b4fa54d350111580412d0953",
-  "previous_snapshot_hash": "8e2d45ce299125f98d96375593b2f112f4cf88825982f956e79e4404bf8616a1",
+  "log_head_hash": "7b61b17945aaa4b639651ef536ea409a7b913a982789957ebefa6e26380442ad",
+  "log_head_seq": 59,
+  "previous_commit": "346d1c7173f0cfefe38289f9b540e09b3ecdf76a",
+  "previous_snapshot_hash": "899720acde60a1470f310accd33a1f5a8d5c624d59e72f10a569ce92bd1d6c83",
   "sealed_count": 0,
   "sealed_head_sha256": null,
-  "snapshot_id": "f73666b5-86ce-4e10-8739-2282863d7d3c",
+  "snapshot_id": "683d3f9a-e1f3-4b57-a2da-d0008763b002",
   "snapshot_schema_version": "1.0",
   "summary": {
     "achievements": [
@@ -173,8 +173,11 @@
           },
           {
             "activity_id": "m2-json-status",
-            "attempts": 0,
-            "best_score": null,
+            "attempts": 1,
+            "best_score": {
+              "max": 3,
+              "score": 0
+            },
             "passed": false
           },
           {
